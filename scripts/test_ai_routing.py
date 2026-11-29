@@ -88,7 +88,7 @@ class AIRoutingTests(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertTrue(rule.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")))
 
-    def test_oyunfor_paytr_and_3ds_route_direct_without_shopping_list(self):
+    def test_oyunfor_paytr_and_3ds_route_direct_v4_without_shopping_list(self):
         self.assertFalse((ROOT / "rule/Surge/shopping.list").exists())
         for host in (
             "www.oyunfor.com",
@@ -105,7 +105,7 @@ class AIRoutingTests(unittest.TestCase):
             "acs.mastercard.us",
         ):
             with self.subTest(host=host):
-                self.assertEqual(template_policy(host), "DIRECT")
+                self.assertEqual(template_policy(host), "DIRECT-V4")
 
     def test_web_video_list_routes_sites_and_media_cdns_to_us(self):
         rules = payload(ROOT / "rule/Surge/web-video.list")
