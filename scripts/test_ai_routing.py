@@ -152,9 +152,9 @@ class AIRoutingTests(unittest.TestCase):
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "台北")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "流媒体")
 
-    def test_cookie_sync_hosts_match_mulanshan_sing_box_exits(self):
+    def test_cookie_sync_hosts_use_shared_exits(self):
         # Cookie-bearing hosts must leave through the same exit as the
-        # mulanshan sing-box gateway (X-Ins-Fixed -> dmit-us == Surge `us`).
+        # mulanshan server containers via shared ATV Surge (`us`).
         for host in ("x.com", "pbs.twimg.com", "t.co", "www.instagram.com", "ig.me", "scontent.cdninstagram.com"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")

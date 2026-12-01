@@ -413,7 +413,7 @@ AI 规则按三层保存：
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/social.list,us,extended-matching,no-resolve
 ```
 
-覆盖 Meta 家族（`meta.com`、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（统一走 `us`，不含 `DOMAIN-KEYWORD` 子串扫描，避免误伤国内或第三方混合域名）。其中 X / Instagram 全部域名与 mulanshan sing-box 网关的 `X-Ins-Fixed` → `[DMIT] dmit-us` 是同一台出口（Surge 的 `us` 即 `dmit-us`），保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致。Meta 账号统一认证入口（`auth.meta.com`、`accountscenter.meta.com`）同时保留在上方 `ai.list` 中，确保 Meta AI 登录链路不断裂。
+覆盖 Meta 家族（`meta.com`、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（统一走 `us`，不含 `DOMAIN-KEYWORD` 子串扫描，避免误伤国内或第三方混合域名）。其中 X / Instagram 全部域名在全屋终端与 mulanshan 服务器容器（统一接入 ATV Surge `192.168.50.107:6152`）共用同一台 `us`（`dmit-us`）出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致。Meta 账号统一认证入口（`auth.meta.com`、`accountscenter.meta.com`）同时保留在上方 `ai.list` 中，确保 Meta AI 登录链路不断裂。
 
 ### 海外网页视频
 
@@ -457,7 +457,7 @@ Resolve 版。当前主配置没有引用完整 Amazon 规则，只保留更细�
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douban.list,DIRECT,extended-matching,no-resolve
 ```
 
-覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下活跃配置与 mulanshan sing-box 网关（`Douban-Selector` → `direct`）及 Emby 神医助手（刮削白名单模式）统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，可将此处切回台湾 `台北` 出口并同步切换 sing-box `Douban-Selector`。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
+覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下全终端与 mulanshan 服务器容器（经 ATV Surge 统一网关）及 Emby 神医助手统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，仅需将此处切回台湾 `台北` 出口即可全局生效。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
 
 ### TMDb
 
@@ -467,7 +467,7 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douba
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tmdb.list,us,extended-matching,no-resolve
 ```
 
-覆盖 The Movie Database 网站、API 和图片资源域名。当前活跃配置（`DMIT-Common.dconf`）与参考模板均对齐 mulanshan sing-box 网关（`Metadata-CDN`）走单跳高速出口 `us`；使用时按自己的策略组替换。
+覆盖 The Movie Database 网站、API 和图片资源域名。当前活跃配置（`DMIT-Common.dconf`）与参考模板统一走单跳高速出口 `us`（全屋终端与 mulanshan 服务器共享）；使用时按自己的策略组替换。
 
 ### Docker / OCI 镜像拉取
 
