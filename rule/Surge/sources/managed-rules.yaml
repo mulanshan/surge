@@ -238,9 +238,9 @@ sets:
 
   - id: bahamut
     name: Bahamut
-    description: Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to hinet, excluding unrelated upstream CA / Google / ISP domains.
+    description: Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台北, excluding unrelated upstream CA / Google / ISP domains.
     output: bahamut.list
-    suggested_policy: hinet
+    suggested_policy: 台北
     suggested_options:
       - extended-matching
     exclude_rules:

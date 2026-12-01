@@ -2,8 +2,8 @@
   "id": "bahamut",
   "name": "Bahamut",
   "output": "rule/Surge/generated/bahamut.list",
-  "description": "Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to hinet, excluding unrelated upstream CA / Google / ISP domains.",
-  "suggested_policy": "hinet",
+  "description": "Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台北, excluding unrelated upstream CA / Google / ISP domains.",
+  "suggested_policy": "台北",
   "suggested_options": [
     "extended-matching"
   ],
