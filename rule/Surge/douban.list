@@ -7,8 +7,7 @@
 # - douban.fm
 #
 # The cookieless image CDN doubanio.com is intentionally NOT listed here: it
-# falls through to china-direct (DIRECT), matching the mulanshan sing-box
-# gateway, so image traffic does not consume the cookie-sync exit bandwidth.
+# falls through to china-direct (DIRECT), across all endpoints, so image traffic does not consume the cookie-sync exit bandwidth.
 
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,douban.fm

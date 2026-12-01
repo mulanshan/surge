@@ -5,11 +5,11 @@ Release and rollout records for this repository. Runtime audit documents under
 
 ## 2026-11-26
 
-Aligned cookie-bearing routes with the live mulanshan sing-box gateway after a Mac / iOS / tvOS + sing-box exit audit (exit endpoints compared by hash: Surge `us` == `[DMIT] dmit-us`, `ECS国际` == `[ECS] ECS国际`, `hinet` == `[HiNet] tw-hinet`):
+Aligned cookie-bearing routes with the live mulanshan server proxy gateway after a Mac / iOS / tvOS + server exit audit (exit endpoints compared by hash: Surge `us` == `[DMIT] dmit-us`, `ECS国际` == `[ECS] ECS国际`, `hinet` == `[HiNet] tw-hinet`):
 
-- Added `DOMAIN-SUFFIX,ig.me` to `rule/Surge/social.list` so the Instagram short-link host follows `us`, matching sing-box `X-Ins-Fixed` (it previously fell through to `FINAL` -> `HK`).
-- Removed the cookieless image CDN `doubanio.com` from `rule/Surge/douban.list`; it now falls through to `china-direct` (`DIRECT`) exactly like sing-box, while `douban.com` / `douban.fm` keep the shared HiNet cookie-sync exit.
-- Added `test_cookie_sync_hosts_match_mulanshan_sing_box_exits` to `scripts/test_ai_routing.py` and documented the cross-gateway contract in `README.md`.
+- Added `DOMAIN-SUFFIX,ig.me` to `rule/Surge/social.list` so the Instagram short-link host follows `us`, keeping server and client cookie exits identical (it previously fell through to `FINAL` -> `HK`).
+- Removed the cookieless image CDN `doubanio.com` from `rule/Surge/douban.list`; it now falls through to `china-direct` (`DIRECT`) across all endpoints, while `douban.com` / `douban.fm` keep the shared HiNet cookie-sync exit.
+- Added `test_cookie_sync_hosts_use_shared_exits` to `scripts/test_ai_routing.py` and documented the cross-gateway contract in `README.md`.
 
 ## 2026-11-25
 
