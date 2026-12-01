@@ -457,7 +457,7 @@ Resolve 版。当前主配置没有引用完整 Amazon 规则，只保留更细�
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douban.list,DIRECT,extended-matching,no-resolve
 ```
 
-覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下活跃配置与 mulanshan sing-box 网关（`Douban-Selector` → `direct`）及 Emby 神医助手（刮削白名单模式）统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，可将此处与 sing-box `Douban-Selector` 同步切回台湾 `hinet` 出口。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
+覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下活跃配置与 mulanshan sing-box 网关（`Douban-Selector` → `direct`）及 Emby 神医助手（刮削白名单模式）统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，可将此处切回台湾 `台北` 出口并同步切换 sing-box `Douban-Selector`。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
 
 ### TMDb
 
