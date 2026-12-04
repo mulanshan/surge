@@ -286,9 +286,13 @@ curl -x http://127.0.0.1:6152 -fsS -o /dev/null -w '%{http_code}\n' http://cp.cl
   protocol `45`, e.g., Surge Mac `6.12.0 (12900)`, Surge iOS `6.0.1 (4037)`, and
   Surge tvOS `6.0.1 (4039)`), shared `DMIT-Common.dconf` is no longer constrained
   to legacy `5.23.0` (Core `6010000`). Still keep loopback-only `http-api-mcp = true`
-  in `DMIT-Mac.conf`, keep `allow-wifi-access = false` on `DMIT.conf` and
-  `DMIT-ATV.conf` unless LAN HTTP/SOCKS5 proxy exposure is explicitly needed
-  (Ponte uses `:6208` independently), add `update-interval=86400` on `DOMAIN-SET`
+  in `DMIT-Mac.conf`, keep `allow-wifi-access = false` on `DMIT.conf` (iPhone /
+  iPad; Ponte uses `:6208` independently), but keep `allow-wifi-access = true`
+  with `proxy-restricted-to-lan = true` on `DMIT-ATV.conf`: the Apple TV is the
+  LAN proxy gateway (`192.168.50.107:6152` HTTP / `:6153` SOCKS5) that the
+  `mulanshan` containers, `dockerd` pulls and the `host_guard`-locked
+  `br-mediaflow` bridge depend on, so turning it off breaks all server egress
+  (see `proxy-gateway/README.md`). Add `update-interval=86400` on `DOMAIN-SET`
   lines in `DMIT-Common.dconf`, and use cross-compatible values
   (`block-quic = per-policy` or `auto`, `ipv6 = true`, `ipv6-vif = auto`) across
   all three shells. Keep shared rules in `DMIT-Common.dconf` rather than outer
