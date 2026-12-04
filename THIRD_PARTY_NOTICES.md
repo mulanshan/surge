@@ -44,3 +44,13 @@ AI category and service lists on 2026-11-09, alongside service websites.
 This upstream uses the MIT License, Copyright (c) 2018-2019 V2Ray.
 Its notice is retained in
 [`LICENSES/v2fly-domain-list-community-MIT.txt`](LICENSES/v2fly-domain-list-community-MIT.txt).
+
+## Policy group icons
+
+Eleven 144x144 PNG icons under `rule/Surge/icons/` (`Proxy.png`, `Auto.png`,
+`Relay.png`, `AI.png`, `Social.png`, `Video.png`, `Streaming.png`, `HK.png`,
+`TW.png`, `JP.png`, `US.png`) are mirrored from
+[Koolson/Qure](https://github.com/Koolson/Qure) (`IconSet/Color` at commit
+`b16b260625f873266f6a6a9b88710132774997b8`) with attribution for personal,
+non-commercial configuration display in accordance with upstream's usage and
+disclaimer notice. `Douban.png` is original to this repository.
