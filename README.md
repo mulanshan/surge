@@ -188,7 +188,7 @@ DOMAIN-SET,https://mulanshan.github.io/surge/rule/Surge/adblock.domainset,REJECT
 
 原纯域名模块 `rewrite/Surge/basic-adblock.sgmodule` 已退役并转为 Surge 原生 `DOMAIN-SET`（`O(1)` 哈希匹配），避免多设备（Mac / iPhone / Apple TV）模块开关不同步导致漏拦；仅需 `[MITM]` / `[Script]` 的 9 个 App 专用模块保留在 `rewrite/Surge/`（按 `#!category=国内净化` 与 `#!category=海外净化` 分组）。
 
-当前范围（125 条精确域名 / 后缀）：
+当前范围（163 条精确域名 / 后缀）：
 
 - Google / AdMob 广告：DoubleClick（`doubleclick.net`、`doubleclick-cn.net`）、Google Ad Services、Google Syndication、`app-ads-services.com` 等
 - 腾讯广告 SDK：GDT / 优量汇的明确广告入口（`a/c/mi/rpt/v/win.gdt.qq.com`、`sdk/sdkreport/tangram.e.qq.com` 等）
