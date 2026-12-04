@@ -61,9 +61,11 @@ class AIRoutingTests(unittest.TestCase):
             "chatgpt.com", "api.openai.com", "cdn.oaistatic.com", "files.oaiusercontent.com",
             "copilot.microsoft.com", "api.githubcopilot.com", "copilot-proxy.githubusercontent.com",
             "gemini.google.com", "generativelanguage.googleapis.com", "notebooklm-pa.googleapis.com",
-            "cloudaicompanion.googleapis.com", "cursor.com", "api.openrouter.ai", "api.groq.com",
+            "cloudaicompanion.googleapis.com", "jetski-webchannel.googleapis.com",
+            "cursor.com", "api.openrouter.ai", "api.groq.com",
             "manus.im", "midjourney.com", "api.elevenlabs.io", "chat.qwen.ai",
             "kimi.ai", "www.coze.com", "z.ai", "minimax.io", "chat.com", "claude.site",
+            "anthropic.team", "claudeacademy.com", "claudestudio.com",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")
@@ -162,11 +164,15 @@ class AIRoutingTests(unittest.TestCase):
         for host in ("www.douban.com", "movie.douban.com"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "DIRECT")
-        for host in ("www.themoviedb.org", "api.themoviedb.org", "image.tmdb.org"):
+        for host in (
+            "www.themoviedb.org", "api.themoviedb.org", "image.tmdb.org",
+            "webservice.fanart.tv", "private.omdbapi.com", "api.mdblist.com", "musicbrainz.org",
+        ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "台北")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "流媒体")
+        self.assertNotEqual(template_policy("ocsp.identrust.com"), "us")
 
     def test_cookie_sync_hosts_use_shared_exits(self):
         # Cookie-bearing hosts must leave through the same exit as the

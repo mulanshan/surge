@@ -3,7 +3,7 @@
 #!author=mulanshan
 #!category=AdBlock
 #!tag=基础去广告
-#!date=2026-11-27
+#!date=2026-12-04
 
 [Rule]
 # Google / AdMob 广告网络。来自 iPhone 请求日志与 Mac 月度流量统计。
@@ -83,6 +83,11 @@ DOMAIN-SUFFIX,ads-pixiv.net,REJECT
 DOMAIN-SUFFIX,ad-stir.com,REJECT
 DOMAIN-SUFFIX,ads-twitter.com,REJECT
 DOMAIN-SUFFIX,paypal-ads.com,REJECT
+DOMAIN-SUFFIX,alphonso.tv,REJECT
+DOMAIN-SUFFIX,admaster.cc,REJECT
+DOMAIN-SUFFIX,appier.net,REJECT
+DOMAIN-SUFFIX,crwdcntrl.net,REJECT
+DOMAIN-SUFFIX,creativecdn.com,REJECT
 
 # 通用网页程序化广告与推荐网络。均由 anti-AD、AdGuard DNS 与 HaGeZi Pro 三方交叉确认。
 DOMAIN-SUFFIX,ad.gt,REJECT

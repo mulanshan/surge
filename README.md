@@ -363,7 +363,7 @@ scripts/generate-managed-surge-rules.py --check
 scripts/generate-managed-surge-rules.py --check-upstream
 ```
 
-16 个 Blackmatrix 输入固定到同一个完整 Git commit；11 个 Sukka 输入保存为仓库内精确字节快照。moving URL 只用于漂移告警，不参与可复现构建。接受更新时必须显式指定规则集；远端 GitHub 源还必须提供已审查的 40 位 commit，并同时提交 manifest、upstream snapshot、规则文件和 JSON 元数据。详细流程见 [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)。
+15 个 Blackmatrix 输入固定到同一个完整 Git commit；11 个 Sukka 输入保存为仓库内精确字节快照。moving URL 只用于漂移告警，不参与可复现构建。接受更新时必须显式指定规则集；远端 GitHub 源还必须提供已审查的 40 位 commit，并同时提交 manifest、upstream snapshot、规则文件和 JSON 元数据。详细流程见 [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)。
 
 每个生成文件都会写入：
 
@@ -467,7 +467,7 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douba
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tmdb.list,us,extended-matching,no-resolve
 ```
 
-覆盖 The Movie Database 网站、API 和图片资源域名。当前活跃配置（`DMIT-Common.dconf`）与参考模板统一走单跳高速出口 `us`（全屋终端与 mulanshan 服务器共享）；使用时按自己的策略组替换。
+覆盖 The Movie Database 网站、API、图片资源域名，以及同走网关代理的配套影视/音乐元数据刮削接口（`fanart.tv`、`omdbapi.com`、`mdblist.com`、`musicbrainz.org`）。当前活跃配置（`DMIT-Common.dconf`）与参考模板统一走单跳高速出口 `us`（全屋终端与 mulanshan 服务器共享）；使用时按自己的策略组替换。
 
 ### Docker / OCI 镜像拉取
 

@@ -9,14 +9,15 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/PrivateTracker/PrivateTracker.list
 #   sha256: 910ad846c9a866e523372d02dd8d9518fa96256f337f19d34174c5d07699397f
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 248
+#   rules: 246
+# Excluded overlapping rules:
+# - DOMAIN-KEYWORD,announce
+# - DOMAIN-KEYWORD,torrent
 # Artifact: residual Surge RULE-SET (all rules not representable by DOMAIN-SET).
-# Total residual rules: 7
+# Total residual rules: 5
 
-DOMAIN-KEYWORD,announce
 DOMAIN-KEYWORD,chdbits
 DOMAIN-KEYWORD,m-team
-DOMAIN-KEYWORD,torrent
 IP-CIDR,207.241.226.111/32,no-resolve
 IP-CIDR,207.241.231.226/32,no-resolve
 IP-CIDR,52.58.128.163/32,no-resolve

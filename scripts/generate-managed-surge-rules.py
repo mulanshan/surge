@@ -67,8 +67,8 @@ SOURCE_KEYS = {
     "license_url",
 }
 MARKER_PATTERNS = (
-    re.compile(r"rul35et", re.IGNORECASE),
-    re.compile(r"mad3_by_5ukk4w", re.IGNORECASE),
+    re.compile(r"ru[1l]35[3e]t", re.IGNORECASE),
+    re.compile(r"m[4a]d3[._]by[._][5s]ukk4w", re.IGNORECASE),
 )
 SHA256_RE = re.compile(r"[0-9a-f]{64}")
 UPSTREAM_DRIFT_EXIT = 3

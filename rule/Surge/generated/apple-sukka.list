@@ -22,8 +22,6 @@
 #   sha256: 1bd5ce680fc1a4858e44e0b402abe9319181d6486a45d1b9196bfd4b44a5c5b8
 #   license: AGPL-3.0-only (https://ruleset.skk.moe/LICENSE)
 #   rules: 10
-# Excluded overlapping rules:
-# - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
 # Total unique rules: 35
 
 DOMAIN,api.smoot.apple.cn

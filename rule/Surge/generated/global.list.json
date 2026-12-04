@@ -8,9 +8,7 @@
     "extended-matching"
   ],
   "included_rules": [],
-  "excluded_rules": [
-    "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe"
-  ],
+  "excluded_rules": [],
   "unique_rule_count": 1276,
   "sources": [
     {

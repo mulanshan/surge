@@ -10,9 +10,13 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Claude/Claude.list
 #   sha256: 870e7e25d798e7f00338507f773b0eea4dfd15e25e9df0a27d5ae421ae1ab378
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 3
+#   rules: 2
+# Curated rules moved from overlapping generated sets:
+# - IP-ASN,399358,no-resolve
+# Excluded overlapping rules:
+# - DOMAIN,cdn.usefathom.com
 # Total unique rules: 3
 
-DOMAIN,cdn.usefathom.com
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claude.ai
+IP-ASN,399358,no-resolve

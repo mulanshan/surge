@@ -1,11 +1,13 @@
-# The Movie Database / TMDB
+# The Movie Database (TMDB) & companion media metadata APIs
 #
 # Covers:
-# - Website: www.themoviedb.org
-# - API: api.themoviedb.org
-# - Media resources: media.themoviedb.org
-# - Images: image.tmdb.org, images.tmdb.org
-# - Short/legacy domain: tmdb.org
+# - TMDB website, API, media, and images: themoviedb.org, tmdb.org
+# - Companion poster/rating/music metadata APIs scraped via ATV gateway:
+#   fanart.tv, omdbapi.com, mdblist.com, musicbrainz.org
 
 DOMAIN-SUFFIX,themoviedb.org
 DOMAIN-SUFFIX,tmdb.org
+DOMAIN-SUFFIX,fanart.tv
+DOMAIN-SUFFIX,omdbapi.com
+DOMAIN-SUFFIX,mdblist.com
+DOMAIN-SUFFIX,musicbrainz.org

@@ -33,12 +33,12 @@ scripts/generate-managed-surge-rules.py --refresh-sources --only microsoft --sou
 | --- | --- | --- | --- | ---: |
 | microsoft | `microsoft.list` | `microsoft.domainset` (662) + `microsoft.non-domain.list` (7) | `DIRECT` | 669 |
 | china-direct | `china-direct.list` | `china-direct.domainset` (3688) + `china-direct.non-domain.list` (69) | `DIRECT` | 3757 |
-| private-tracker | `private-tracker.list` | `private-tracker.domainset` (241) + `private-tracker.non-domain.list` (7) | `DIRECT` | 248 |
+| private-tracker | `private-tracker.list` | `private-tracker.domainset` (241) + `private-tracker.non-domain.list` (5) | `DIRECT` | 246 |
 | apple-bm7 | `apple-bm7.list` | - | `DIRECT` | 53 |
 | apple-sukka | `apple-sukka.list` | - | `DIRECT` | 35 |
 | youtube | `youtube.list` | `youtube.domainset` (176) + `youtube.non-domain.list` (11) | `视频` | 187 |
-| google | `google.list` | `google.domainset` (864) + `google.non-domain.list` (22) | `us` | 886 |
-| openai | `openai.list` | - | `us` | 35 |
+| google | `google.list` | `google.domainset` (685) + `google.non-domain.list` (14) | `us` | 699 |
+| openai | `openai.list` | - | `us` | 33 |
 | claude | `claude.list` | - | `us` | 3 |
 | telegram | `telegram.list` | - | `Proxy` | 28 |
 | apple-tv | `apple-tv.list` | - | `流媒体` | 10 |

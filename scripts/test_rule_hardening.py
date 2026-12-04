@@ -470,19 +470,32 @@ class RepositoryInvariantTests(unittest.TestCase):
         self.assertNotIn("GPL-2.0-only", apple_sukka)
 
     def test_sukka_attribution_marker_is_excluded_from_every_policy_set(self):
-        marker = "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe"
-        for output in ("apple-sukka", "telegram", "streaming", "global"):
+        markers = (
+            "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+            "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+        )
+        for marker in markers:
+            self.assertIsNone(
+                generator.normalize_rule_line(
+                    marker, include_process_name=False, context="test"
+                )
+            )
+        for output in (
+            "apple-sukka",
+            "telegram",
+            "streaming",
+            "stream-hk",
+            "stream-tw",
+            "stream-jp",
+            "stream-us",
+            "global",
+        ):
             with self.subTest(output=output):
                 payload = (ROOT / f"rule/Surge/generated/{output}.list").read_text(
                     encoding="utf-8"
                 )
-                metadata = json.loads(
-                    (ROOT / f"rule/Surge/generated/{output}.list.json").read_text(
-                        encoding="utf-8"
-                    )
-                )
-                self.assertNotIn(f"\n{marker}\n", payload)
-                self.assertIn(marker, metadata["excluded_rules"])
+                for marker in markers:
+                    self.assertNotIn(f"\n{marker}\n", payload)
 
     def test_fanqie_rule_copies_stay_identical(self):
         # Three deployment copies of the same ruleset (Surge canonical, Surge
@@ -863,6 +876,28 @@ class RepositoryInvariantTests(unittest.TestCase):
             .splitlines()
         )
         self.assertIn("IP-CIDR6,2001:4860::/32,no-resolve", lines)
+        self.assertNotIn("DOMAIN-KEYWORD,youtube", lines)
+        pt_lines = set(
+            (ROOT / "rule/Surge/generated/private-tracker.non-domain.list")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        self.assertNotIn("DOMAIN-KEYWORD,torrent", pt_lines)
+        self.assertNotIn("DOMAIN-KEYWORD,announce", pt_lines)
+        openai_lines = set(
+            (ROOT / "rule/Surge/generated/openai.list")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        self.assertNotIn("IP-ASN,20473,no-resolve", openai_lines)
+        self.assertNotIn("DOMAIN-SUFFIX,identrust.com", openai_lines)
+        claude_lines = set(
+            (ROOT / "rule/Surge/generated/claude.list")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        self.assertIn("IP-ASN,399358,no-resolve", claude_lines)
+        self.assertNotIn("DOMAIN,cdn.usefathom.com", claude_lines)
 
     def test_bahamut_excludes_unrelated_upstream_domains_and_hbo_includes_asia(self):
         bahamut_lines = set(

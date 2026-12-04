@@ -20,8 +20,6 @@
 # - DOMAIN-SUFFIX,radiko.jp
 # - DOMAIN-SUFFIX,wowow.co.jp
 # - USER-AGENT,TVer-Release*
-# Excluded overlapping rules:
-# - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 # Total unique rules: 35
 
 DOMAIN,animestore.docomo.ne.jp

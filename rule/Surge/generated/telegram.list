@@ -15,8 +15,6 @@
 #   sha256: 27f6bab896e98ec9631fd187ff5147fb101260fc7a322c0dc994bbd27ed0a81f
 #   license: AGPL-3.0-only (https://ruleset.skk.moe/LICENSE)
 #   rules: 14
-# Excluded overlapping rules:
-# - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
 # Total unique rules: 28
 
 DOMAIN-SUFFIX,cdn-telegram.org

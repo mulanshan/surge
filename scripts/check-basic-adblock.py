@@ -36,6 +36,7 @@ FORBIDDEN_TOKENS = {
     "imasdk.googleapis.com",
     "volces.com",
     "pgdt.gtimg.cn",
+    "scorecardresearch.com",
 }
 EXPECTED_FANQIE_RULES = {
     "log0-applog-lq.fqnovel.com",
@@ -80,6 +81,11 @@ EXPECTED_WEB_RULES = {
     "DOMAIN-SUFFIX,anythinktech.com,REJECT",
     "DOMAIN-SUFFIX,ads-pixiv.net,REJECT",
     "DOMAIN-SUFFIX,ad-stir.com,REJECT",
+    "DOMAIN-SUFFIX,alphonso.tv,REJECT",
+    "DOMAIN-SUFFIX,admaster.cc,REJECT",
+    "DOMAIN-SUFFIX,appier.net,REJECT",
+    "DOMAIN-SUFFIX,crwdcntrl.net,REJECT",
+    "DOMAIN-SUFFIX,creativecdn.com,REJECT",
 }
 
 

@@ -9,8 +9,11 @@
     "no-resolve"
   ],
   "included_rules": [],
-  "excluded_rules": [],
-  "unique_rule_count": 35,
+  "excluded_rules": [
+    "DOMAIN-SUFFIX,identrust.com",
+    "IP-ASN,20473,no-resolve"
+  ],
+  "unique_rule_count": 33,
   "sources": [
     {
       "name": "blackmatrix7 OpenAI",
@@ -20,7 +23,7 @@
       "expected_sha256": "6f4047cdbf6953cf5d9b38c4ccd6da7bc6f1acb91b7a87134f25d5b8f5d2408b",
       "license": "GPL-2.0-only",
       "license_url": "https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE",
-      "rule_count": 35,
+      "rule_count": 33,
       "tracking_url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/OpenAI/OpenAI.list"
     }
   ]

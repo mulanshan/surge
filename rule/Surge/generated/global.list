@@ -10,8 +10,6 @@
 #   sha256: 9b5e53dc90878f3d4fa6afd56916f46f630ffe9143196384ba6be6300a883bbb
 #   license: AGPL-3.0-only (https://ruleset.skk.moe/LICENSE)
 #   rules: 1276
-# Excluded overlapping rules:
-# - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
 # Total unique rules: 1276
 
 DOMAIN,ccmdl.adobe.com
