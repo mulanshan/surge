@@ -22,7 +22,6 @@
 # - USER-AGENT,PBS*
 # - USER-AGENT,Pandora*
 # Excluded overlapping rules:
-# - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
 # - DOMAIN-SUFFIX,encoretvb.com
 # - DOMAIN-SUFFIX,happyon.jp
 # - DOMAIN-SUFFIX,hjholdings.jp

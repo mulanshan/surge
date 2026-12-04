@@ -12,7 +12,6 @@
   ],
   "excluded_rules": [
     "DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com",
-    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
     "DOMAIN,hbolb.onwardsmg.com",
     "DOMAIN,hbounify-prod.evergent.com",
     "DOMAIN,manifest.prod.boltdns.net",

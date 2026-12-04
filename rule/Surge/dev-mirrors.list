@@ -1,4 +1,4 @@
-# Build/package mirrors (Debian/Ubuntu/Alpine/PostgreSQL/PyPI/npm/crates/Go) (policy: auto-fallback group)
+# Build/package mirrors (Debian/Ubuntu/Alpine/PostgreSQL/PyPI/npm/crates/Go/Rust) (policy: auto-fallback group)
 # Policy is chosen by the profile, not by this file.
 
 DOMAIN-SUFFIX,deb.debian.org
@@ -11,4 +11,5 @@ DOMAIN-SUFFIX,files.pythonhosted.org
 DOMAIN-SUFFIX,registry.npmjs.org
 DOMAIN-SUFFIX,crates.io
 DOMAIN-SUFFIX,proxy.golang.org
-DOMAIN-SUFFIX,apt.postgresql.org
+DOMAIN-SUFFIX,postgresql.org
+DOMAIN-SUFFIX,rust-lang.org
