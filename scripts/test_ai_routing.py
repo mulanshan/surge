@@ -63,10 +63,28 @@ class AIRoutingTests(unittest.TestCase):
             "gemini.google.com", "generativelanguage.googleapis.com", "notebooklm-pa.googleapis.com",
             "cloudaicompanion.googleapis.com", "cursor.com", "api.openrouter.ai", "api.groq.com",
             "manus.im", "midjourney.com", "api.elevenlabs.io", "chat.qwen.ai",
-            "kimi.com", "doubao.com", "open.bigmodel.cn", "yuanbao.tencent.com",
+            "kimi.ai", "www.coze.com", "z.ai", "minimax.io", "chat.com", "claude.site",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")
+
+    def test_domestic_ai_services_are_not_routed_as_foreign_ai(self):
+        rules = payload(ROOT / "rule/Surge/ai.list")
+        for host in (
+            "www.kimi.com", "www.moonshot.cn", "www.doubao.com", "www.coze.cn", "open.bigmodel.cn",
+            "chatglm.cn", "www.qianwen.com", "www.tongyi.com", "dashscope.aliyuncs.com", "www.minimaxi.com",
+            "hailuoai.com", "metaso.cn", "yiyan.baidu.com", "yuanbao.tencent.com", "hunyuan.tencent.com",
+            "www.trae.cn", "klingai.com",
+        ):
+            with self.subTest(host=host):
+                self.assertFalse(any(matches(rule, host) for rule in rules))
+                self.assertNotEqual(template_policy(host), "us")
+
+    def test_tiktok_follows_social_list(self):
+        rules = payload(ROOT / "rule/Surge/social.list")
+        for host in ("www.tiktok.com", "api16-normal-useast5.tiktokv.us", "p16-sign.tiktokcdn-us.com", "p16-tiktokcdn-com.akamaized.net"):
+            with self.subTest(host=host):
+                self.assertTrue(any(matches(rule, host) for rule in rules))
 
     def test_expanded_ai_list_does_not_claim_whole_vendors_or_ai_tld(self):
         rules = payload(ROOT / "rule/Surge/ai.list")
@@ -86,7 +104,7 @@ class AIRoutingTests(unittest.TestCase):
         self.assertTrue(rules)
         for rule in rules:
             with self.subTest(rule=rule):
-                self.assertTrue(rule.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")))
+                self.assertTrue(rule.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")) or rule in {"DOMAIN-KEYWORD,-tiktokcdn-com", "USER-AGENT,TikTok*"})
 
     def test_oyunfor_paytr_and_3ds_route_direct_v4_without_shopping_list(self):
         self.assertFalse((ROOT / "rule/Surge/shopping.list").exists())
@@ -112,15 +130,13 @@ class AIRoutingTests(unittest.TestCase):
         self.assertTrue(rules)
         for rule in rules:
             with self.subTest(rule=rule):
-                self.assertTrue(rule.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")))
+                self.assertTrue(rule.startswith(("DOMAIN,", "DOMAIN-SUFFIX,")) or rule in {"DOMAIN-KEYWORD,-tiktokcdn-com", "USER-AGENT,TikTok*"})
         for host in (
             "www.pornhub.com",
             "ev.phncdn.com",
             "di.phprcdn.com",
             "madou.club",
             "www.xvideos.com",
-            "jable.tv",
-            "missav.ws",
             "www.twitch.tv",
             "usher.ttvnw.net",
             "player.vimeo.com",

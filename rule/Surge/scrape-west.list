@@ -1,0 +1,21 @@
+# Western sources, Nyaa and public BT index sites; must precede PrivateTracker rules (policy: US crawler exit)
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN-SUFFIX,nyaa.si
+DOMAIN-SUFFIX,nyaa.land
+DOMAIN-SUFFIX,1337x.to
+DOMAIN-SUFFIX,torrentgalaxy.to
+DOMAIN-SUFFIX,yts.mx
+DOMAIN-SUFFIX,eztv.re
+DOMAIN-SUFFIX,tokyotosho.info
+DOMAIN-SUFFIX,10musume.com
+DOMAIN-SUFFIX,1pondo.tv
+DOMAIN-SUFFIX,caribbeancom.com
+DOMAIN-SUFFIX,caribbeancompr.com
+DOMAIN-SUFFIX,heydouga.com
+DOMAIN-SUFFIX,heyzo.com
+DOMAIN-SUFFIX,metadataapi.net
+DOMAIN-SUFFIX,pacopacomama.com
+DOMAIN-SUFFIX,r18.dev
+DOMAIN-SUFFIX,theporndb.net
+DOMAIN-SUFFIX,tokyo-hot.com

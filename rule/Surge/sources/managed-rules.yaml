@@ -18,6 +18,9 @@ sets:
     suggested_policy: DIRECT
     suggested_options:
       - extended-matching
+    exclude_rules:
+      - DOMAIN-SUFFIX,edgesuite.net
+      - DOMAIN-SUFFIX,optimizely.com
     sources:
       - name: blackmatrix7 Microsoft
         url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Microsoft/Microsoft.list
@@ -44,6 +47,10 @@ sets:
       - IP-CIDR6,2408:8000::/20,no-resolve
       - IP-CIDR6,2409:8000::/20,no-resolve
       - IP-CIDR6,240e::/18,no-resolve
+    exclude_rules:
+      - DOMAIN-SUFFIX,bilibili.tv
+      - DOMAIN-SUFFIX,biliintl.com
+      - DOMAIN-SUFFIX,iq.com
     sources:
       - name: blackmatrix7 China All No Resolve
         url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/China/China_All_No_Resolve.list
@@ -117,6 +124,27 @@ sets:
         expected_sha256: 1bd5ce680fc1a4858e44e0b402abe9319181d6486a45d1b9196bfd4b44a5c5b8
         license: AGPL-3.0-only
         license_url: https://ruleset.skk.moe/LICENSE
+
+  - id: youtube
+    name: YouTube
+    description: YouTube and YouTube Music split into O(1) DOMAIN-SET plus residual rules so the main profile can route them to 视频 ahead of broad Google rules, excluding shared Google gvt1/gvt2 CDNs.
+    output: youtube.list
+    domain_set_output: youtube.domainset
+    non_domain_output: youtube.non-domain.list
+    suggested_policy: 视频
+    suggested_options:
+      - extended-matching
+    exclude_rules:
+      - DOMAIN-SUFFIX,gvt1.com
+      - DOMAIN-SUFFIX,gvt2.com
+      - DOMAIN-SUFFIX,ggpht.cn
+    sources:
+      - name: blackmatrix7 YouTube
+        url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/YouTube/YouTube.list
+        tracking_url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list
+        expected_sha256: 42274e143447066e26e1ebbf21ae03ce6efb40827f41e2775a84fb16d390713d
+        license: GPL-2.0-only
+        license_url: https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE
 
   - id: google
     name: 谷歌
@@ -228,6 +256,8 @@ sets:
       - no-resolve
     include_rules:
       - IP-ASN,2906,no-resolve
+    exclude_rules:
+      - DOMAIN-SUFFIX,onetrust.com
     sources:
       - name: blackmatrix7 Netflix
         url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Netflix/Netflix.list
@@ -318,20 +348,162 @@ sets:
 
   - id: streaming
     name: Streaming Common
-    description: Common streaming services currently routed to 自动 in the main profile.
+    description: Common streaming services routed to the 流媒体 group in the main profile; region-locked services are matched earlier by stream-hk/tw/jp/us and TikTok is routed by social.list.
     output: streaming.list
     domain_set_output: streaming.domainset
     non_domain_output: streaming.non-domain.list
-    suggested_policy: 自动
+    suggested_policy: 流媒体
     suggested_options:
       - extended-matching
     exclude_rules:
       - DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe
+      - DOMAIN-KEYWORD,-tiktokcdn-com
+      - USER-AGENT,TikTok*
+      - DOMAIN-SUFFIX,tiktok.com
+      - DOMAIN-SUFFIX,tiktok.us
+      - DOMAIN-SUFFIX,tiktokv.com
+      - DOMAIN-SUFFIX,tiktokv.us
+      - DOMAIN-SUFFIX,tiktokw.com
+      - DOMAIN-SUFFIX,byteoversea.com
+      - DOMAIN-SUFFIX,ibytedtos.com
+      - DOMAIN-SUFFIX,muscdn.com
+      - DOMAIN-SUFFIX,musical.ly
+      - DOMAIN-SUFFIX,tik-tokapi.com
+      - DOMAIN-SUFFIX,isnssdk.com
+      - DOMAIN-SUFFIX,ipstatp.com
     sources:
       - name: Sukka Streaming non-IP
         snapshot: rule/Surge/upstream/sukka/non_ip/stream.conf
         tracking_url: https://ruleset.skk.moe/List/non_ip/stream.conf
         expected_sha256: e35f4e37b3e1a39c6c2a1c09750299c4318feb72b65a6e79a18b4a2b39f44ce6
+        license: AGPL-3.0-only
+        license_url: https://ruleset.skk.moe/LICENSE
+
+  - id: stream-hk
+    name: Streaming Hong Kong
+    description: Hong Kong region-locked streaming (myTV SUPER, ViuTV, Now E, TVB, HOY TV, Bilibili International); HBO/Max and shared Brightcove hosts are excluded so 流媒体 switching stays intact.
+    output: stream-hk.list
+    suggested_policy: 港区
+    suggested_options:
+      - extended-matching
+    include_rules:
+      - DOMAIN-SUFFIX,hoy.tv
+    exclude_rules:
+      - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+      - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+      - DOMAIN,hbolb.onwardsmg.com
+      - DOMAIN,hbounify-prod.evergent.com
+      - DOMAIN,manifest.prod.boltdns.net
+      - DOMAIN,players.brightcove.net
+      - DOMAIN-SUFFIX,hboasia.com
+      - DOMAIN-SUFFIX,hbogoasia.com
+      - DOMAIN-SUFFIX,hbogoasia.hk
+      - DOMAIN-SUFFIX,hbogoasia.id
+      - DOMAIN-SUFFIX,hbogoasia.ph
+      - DOMAIN-SUFFIX,hbogoasia.sg
+      - DOMAIN-SUFFIX,hbogoasia.tw
+    sources:
+      - name: Sukka Streaming Hong Kong non-IP
+        snapshot: rule/Surge/upstream/sukka/non_ip/stream_hk.conf
+        tracking_url: https://ruleset.skk.moe/List/non_ip/stream_hk.conf
+        expected_sha256: 2c1bce9c1cc8f47cc0b5e2b8a41a4c476622992ee3590355b272a1929cddaefe
+        license: AGPL-3.0-only
+        license_url: https://ruleset.skk.moe/LICENSE
+
+  - id: stream-tw
+    name: Streaming Taiwan
+    description: Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood, Bahamut); HBO/Max and shared Brightcove hosts are excluded.
+    output: stream-tw.list
+    suggested_policy: 台区
+    suggested_options:
+      - extended-matching
+    include_rules:
+      - DOMAIN,hamivideo.hinet.net
+      - DOMAIN,ott.hinet.net
+      - DOMAIN,hichannel.hinet.net
+      - DOMAIN,hamifans.emome.net
+      - DOMAIN-SUFFIX,ofiii.com
+      - DOMAIN-SUFFIX,ptsplus.tv
+      - DOMAIN-SUFFIX,skyking.com.tw
+      - USER-AGENT,TaiwanGood*
+    exclude_rules:
+      - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+      - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+      - DOMAIN,hbolb.onwardsmg.com
+      - DOMAIN,hbounify-prod.evergent.com
+      - DOMAIN,manifest.prod.boltdns.net
+      - DOMAIN,players.brightcove.net
+      - DOMAIN-SUFFIX,hboasia.com
+      - DOMAIN-SUFFIX,hbogoasia.com
+      - DOMAIN-SUFFIX,hbogoasia.hk
+      - DOMAIN-SUFFIX,hbogoasia.id
+      - DOMAIN-SUFFIX,hbogoasia.ph
+      - DOMAIN-SUFFIX,hbogoasia.sg
+      - DOMAIN-SUFFIX,hbogoasia.tw
+    sources:
+      - name: Sukka Streaming Taiwan non-IP
+        snapshot: rule/Surge/upstream/sukka/non_ip/stream_tw.conf
+        tracking_url: https://ruleset.skk.moe/List/non_ip/stream_tw.conf
+        expected_sha256: 244f5a011018f2c2ecedc6e8dc6a4637c4b224531719bd26fdafeac8d186ec16
+        license: AGPL-3.0-only
+        license_url: https://ruleset.skk.moe/LICENSE
+
+  - id: stream-jp
+    name: Streaming Japan
+    description: Japan region-locked streaming (AbemaTV, niconico, TVer, Hulu Japan, DMM, NHK Plus); profile routes it to the Japan exit.
+    output: stream-jp.list
+    suggested_policy: 日区
+    suggested_options:
+      - extended-matching
+    include_rules:
+      - DOMAIN,fod.fujitv.co.jp
+      - DOMAIN,lemino.docomo.ne.jp
+      - DOMAIN,animestore.docomo.ne.jp
+      - DOMAIN,d-anime.docomo.ne.jp
+      - DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net
+      - DOMAIN-SUFFIX,wowow.co.jp
+      - DOMAIN-SUFFIX,radiko.jp
+      - USER-AGENT,TVer-Release*
+    exclude_rules:
+      - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+    sources:
+      - name: Sukka Streaming Japan non-IP
+        snapshot: rule/Surge/upstream/sukka/non_ip/stream_jp.conf
+        tracking_url: https://ruleset.skk.moe/List/non_ip/stream_jp.conf
+        expected_sha256: 6d9bccc801b10b9f9195a3274c3e86665b40234dd2f777943cd36b3506096752
+        license: AGPL-3.0-only
+        license_url: https://ruleset.skk.moe/LICENSE
+
+  - id: stream-us
+    name: Streaming United States
+    description: US region-locked streaming (Hulu, Peacock, Paramount+, Tubi, Pluto TV, Discovery+, SHOWTIME, Fox, Pandora, PBS); misplaced JP/HK rules are excluded.
+    output: stream-us.list
+    suggested_policy: us
+    suggested_options:
+      - extended-matching
+    include_rules:
+      - DOMAIN-SUFFIX,crunchyroll.com
+      - DOMAIN-SUFFIX,vrv.co
+      - DOMAIN-SUFFIX,sling.com
+      - DOMAIN-SUFFIX,movetv.com
+      - DOMAIN-SUFFIX,pandora.com
+      - DOMAIN-SUFFIX,pbs.org
+      - USER-AGENT,Crunchyroll*
+      - USER-AGENT,Pandora*
+      - USER-AGENT,PBS*
+    exclude_rules:
+      - DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
+      - DOMAIN-SUFFIX,hulu.jp
+      - DOMAIN-SUFFIX,happyon.jp
+      - DOMAIN-SUFFIX,hjholdings.jp
+      - DOMAIN-SUFFIX,encoretvb.com
+      - USER-AGENT,TVer-Release*
+      - USER-AGENT,encoreTVB*
+    sources:
+      - name: Sukka Streaming United States non-IP
+        snapshot: rule/Surge/upstream/sukka/non_ip/stream_us.conf
+        tracking_url: https://ruleset.skk.moe/List/non_ip/stream_us.conf
+        expected_sha256: 18995ff3d4b8f862951cf1987b16c38c718706b1e33b26a3b0db7ddc4b30b3e8
         license: AGPL-3.0-only
         license_url: https://ruleset.skk.moe/LICENSE
 

@@ -10,7 +10,7 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/China/China_All_No_Resolve.list
 #   sha256: 24b4e320bdddb98b0d27e7e1c2cfe1cadf063d0dc73caeb5c08d948aff0f24b4
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 3752
+#   rules: 3749
 # Curated rules moved from overlapping generated sets:
 # - IP-CIDR6,2001:250::/31,no-resolve
 # - IP-CIDR6,2001:da8::/32,no-resolve
@@ -20,8 +20,12 @@
 # - IP-CIDR6,2408:8000::/20,no-resolve
 # - IP-CIDR6,2409:8000::/20,no-resolve
 # - IP-CIDR6,240e::/18,no-resolve
+# Excluded overlapping rules:
+# - DOMAIN-SUFFIX,bilibili.tv
+# - DOMAIN-SUFFIX,biliintl.com
+# - DOMAIN-SUFFIX,iq.com
 # Artifact: Surge DOMAIN-SET (exact domains and leading-dot suffix domains only).
-# Total DOMAIN-SET entries: 3691
+# Total DOMAIN-SET entries: 3688
 
 analytics.strava.com
 blzddist1-a.akamaihd.net
@@ -574,7 +578,6 @@ www.yxssp.com
 .bilibili.cc
 .bilibili.com
 .bilibili.net
-.bilibili.tv
 .bilibiligame.co
 .bilibiligame.net
 .bilibilipay.com
@@ -588,7 +591,6 @@ www.yxssp.com
 .biligame.com
 .biligame.net
 .biligo.com
-.biliintl.com
 .bilivideo.com
 .bilivideo.net
 .bio-equip.com
@@ -1810,7 +1812,6 @@ www.yxssp.com
 .ipplus360.com
 .iprdp.net
 .ipssh.net
-.iq.com
 .iqiyi.com
 .iqiyipic.com
 .iranshao.com

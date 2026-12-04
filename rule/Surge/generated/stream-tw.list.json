@@ -1,0 +1,49 @@
+{
+  "id": "stream-tw",
+  "name": "Streaming Taiwan",
+  "output": "rule/Surge/generated/stream-tw.list",
+  "description": "Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood, Bahamut); HBO/Max and shared Brightcove hosts are excluded.",
+  "suggested_policy": "台区",
+  "suggested_options": [
+    "extended-matching"
+  ],
+  "included_rules": [
+    "DOMAIN,hamifans.emome.net",
+    "DOMAIN,hamivideo.hinet.net",
+    "DOMAIN,hichannel.hinet.net",
+    "DOMAIN,ott.hinet.net",
+    "DOMAIN-SUFFIX,ofiii.com",
+    "DOMAIN-SUFFIX,ptsplus.tv",
+    "DOMAIN-SUFFIX,skyking.com.tw",
+    "USER-AGENT,TaiwanGood*"
+  ],
+  "excluded_rules": [
+    "DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com",
+    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+    "DOMAIN,hbolb.onwardsmg.com",
+    "DOMAIN,hbounify-prod.evergent.com",
+    "DOMAIN,manifest.prod.boltdns.net",
+    "DOMAIN,players.brightcove.net",
+    "DOMAIN-SUFFIX,hboasia.com",
+    "DOMAIN-SUFFIX,hbogoasia.com",
+    "DOMAIN-SUFFIX,hbogoasia.hk",
+    "DOMAIN-SUFFIX,hbogoasia.id",
+    "DOMAIN-SUFFIX,hbogoasia.ph",
+    "DOMAIN-SUFFIX,hbogoasia.sg",
+    "DOMAIN-SUFFIX,hbogoasia.tw"
+  ],
+  "unique_rule_count": 33,
+  "sources": [
+    {
+      "name": "Sukka Streaming Taiwan non-IP",
+      "url": null,
+      "snapshot": "rule/Surge/upstream/sukka/non_ip/stream_tw.conf",
+      "sha256": "244f5a011018f2c2ecedc6e8dc6a4637c4b224531719bd26fdafeac8d186ec16",
+      "expected_sha256": "244f5a011018f2c2ecedc6e8dc6a4637c4b224531719bd26fdafeac8d186ec16",
+      "license": "AGPL-3.0-only",
+      "license_url": "https://ruleset.skk.moe/LICENSE",
+      "rule_count": 25,
+      "tracking_url": "https://ruleset.skk.moe/List/non_ip/stream_tw.conf"
+    }
+  ]
+}

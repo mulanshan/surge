@@ -10,10 +10,12 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Netflix/Netflix.list
 #   sha256: aa03f015949e8f6f981d90a7d8b1acf7e88472ee48601632bd964b0bb740f8aa
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 1157
+#   rules: 1156
 # Curated rules moved from overlapping generated sets:
 # - IP-ASN,2906,no-resolve
-# Total unique rules: 1158
+# Excluded overlapping rules:
+# - DOMAIN-SUFFIX,onetrust.com
+# Total unique rules: 1157
 
 DOMAIN,e13252.dscg.akamaiedge.net
 DOMAIN,h-netflix.online-metrix.net
@@ -46,7 +48,6 @@ DOMAIN-SUFFIX,nflximg.net
 DOMAIN-SUFFIX,nflxsearch.net
 DOMAIN-SUFFIX,nflxso.net
 DOMAIN-SUFFIX,nflxvideo.net
-DOMAIN-SUFFIX,onetrust.com
 DOMAIN-SUFFIX,us-west-2.amazonaws.com
 DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
 DOMAIN-KEYWORD,dualstack.apiproxy-

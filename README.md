@@ -363,7 +363,7 @@ scripts/generate-managed-surge-rules.py --check
 scripts/generate-managed-surge-rules.py --check-upstream
 ```
 
-15 个 Blackmatrix 输入固定到同一个完整 Git commit；7 个 Sukka 输入保存为仓库内精确字节快照。moving URL 只用于漂移告警，不参与可复现构建。接受更新时必须显式指定规则集；远端 GitHub 源还必须提供已审查的 40 位 commit，并同时提交 manifest、upstream snapshot、规则文件和 JSON 元数据。详细流程见 [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)。
+16 个 Blackmatrix 输入固定到同一个完整 Git commit；11 个 Sukka 输入保存为仓库内精确字节快照。moving URL 只用于漂移告警，不参与可复现构建。接受更新时必须显式指定规则集；远端 GitHub 源还必须提供已审查的 40 位 commit，并同时提交 manifest、upstream snapshot、规则文件和 JSON 元数据。详细流程见 [docs/RELEASE_PROCESS.md](docs/RELEASE_PROCESS.md)。
 
 每个生成文件都会写入：
 

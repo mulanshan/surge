@@ -1,0 +1,42 @@
+{
+  "id": "stream-hk",
+  "name": "Streaming Hong Kong",
+  "output": "rule/Surge/generated/stream-hk.list",
+  "description": "Hong Kong region-locked streaming (myTV SUPER, ViuTV, Now E, TVB, HOY TV, Bilibili International); HBO/Max and shared Brightcove hosts are excluded so 流媒体 switching stays intact.",
+  "suggested_policy": "港区",
+  "suggested_options": [
+    "extended-matching"
+  ],
+  "included_rules": [
+    "DOMAIN-SUFFIX,hoy.tv"
+  ],
+  "excluded_rules": [
+    "DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com",
+    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+    "DOMAIN,hbolb.onwardsmg.com",
+    "DOMAIN,hbounify-prod.evergent.com",
+    "DOMAIN,manifest.prod.boltdns.net",
+    "DOMAIN,players.brightcove.net",
+    "DOMAIN-SUFFIX,hboasia.com",
+    "DOMAIN-SUFFIX,hbogoasia.com",
+    "DOMAIN-SUFFIX,hbogoasia.hk",
+    "DOMAIN-SUFFIX,hbogoasia.id",
+    "DOMAIN-SUFFIX,hbogoasia.ph",
+    "DOMAIN-SUFFIX,hbogoasia.sg",
+    "DOMAIN-SUFFIX,hbogoasia.tw"
+  ],
+  "unique_rule_count": 20,
+  "sources": [
+    {
+      "name": "Sukka Streaming Hong Kong non-IP",
+      "url": null,
+      "snapshot": "rule/Surge/upstream/sukka/non_ip/stream_hk.conf",
+      "sha256": "2c1bce9c1cc8f47cc0b5e2b8a41a4c476622992ee3590355b272a1929cddaefe",
+      "expected_sha256": "2c1bce9c1cc8f47cc0b5e2b8a41a4c476622992ee3590355b272a1929cddaefe",
+      "license": "AGPL-3.0-only",
+      "license_url": "https://ruleset.skk.moe/LICENSE",
+      "rule_count": 19,
+      "tracking_url": "https://ruleset.skk.moe/List/non_ip/stream_hk.conf"
+    }
+  ]
+}

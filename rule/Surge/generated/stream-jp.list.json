@@ -1,0 +1,37 @@
+{
+  "id": "stream-jp",
+  "name": "Streaming Japan",
+  "output": "rule/Surge/generated/stream-jp.list",
+  "description": "Japan region-locked streaming (AbemaTV, niconico, TVer, Hulu Japan, DMM, NHK Plus); profile routes it to the Japan exit.",
+  "suggested_policy": "日区",
+  "suggested_options": [
+    "extended-matching"
+  ],
+  "included_rules": [
+    "DOMAIN,animestore.docomo.ne.jp",
+    "DOMAIN,d-anime.docomo.ne.jp",
+    "DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net",
+    "DOMAIN,fod.fujitv.co.jp",
+    "DOMAIN,lemino.docomo.ne.jp",
+    "DOMAIN-SUFFIX,radiko.jp",
+    "DOMAIN-SUFFIX,wowow.co.jp",
+    "USER-AGENT,TVer-Release*"
+  ],
+  "excluded_rules": [
+    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe"
+  ],
+  "unique_rule_count": 35,
+  "sources": [
+    {
+      "name": "Sukka Streaming Japan non-IP",
+      "url": null,
+      "snapshot": "rule/Surge/upstream/sukka/non_ip/stream_jp.conf",
+      "sha256": "6d9bccc801b10b9f9195a3274c3e86665b40234dd2f777943cd36b3506096752",
+      "expected_sha256": "6d9bccc801b10b9f9195a3274c3e86665b40234dd2f777943cd36b3506096752",
+      "license": "AGPL-3.0-only",
+      "license_url": "https://ruleset.skk.moe/LICENSE",
+      "rule_count": 27,
+      "tracking_url": "https://ruleset.skk.moe/List/non_ip/stream_jp.conf"
+    }
+  ]
+}

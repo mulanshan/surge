@@ -62,9 +62,9 @@ class ManifestInvariantTests(unittest.TestCase):
     def test_all_sources_have_tracking_and_reproducible_build_inputs(self) -> None:
         _generated, sets = generator.load_manifest(MANIFEST)
         sources = [source for rule_set in sets for source in rule_set.sources]
-        self.assertEqual(len(sources), 22)
+        self.assertEqual(len(sources), 27)
         self.assertTrue(all(source.tracking_url for source in sources))
-        self.assertEqual(sum(source.snapshot is not None for source in sources), 7)
+        self.assertEqual(sum(source.snapshot is not None for source in sources), 11)
 
         blackmatrix_refs = set()
         for source in sources:
@@ -109,11 +109,11 @@ class ManifestInvariantTests(unittest.TestCase):
         readme = ROOT_README.read_text(encoding="utf-8")
         release_process = RELEASE_PROCESS.read_text(encoding="utf-8")
 
-        self.assertIn("15 个 Blackmatrix 输入", readme)
+        self.assertIn("16 个 Blackmatrix 输入", readme)
         self.assertNotIn("14 个 Blackmatrix 输入", readme)
         self.assertIn("generated/claude.list", readme)
         self.assertNotIn("包括 Gemini、Claude、Cursor", readme)
-        self.assertIn("all 22 moving tracking URLs", release_process)
+        self.assertIn("all 27 moving tracking URLs", release_process)
 
     def assert_manifest_error(self, source_lines: str, pattern: str) -> None:
         with tempfile.TemporaryDirectory() as temporary:

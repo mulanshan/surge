@@ -1,0 +1,18 @@
+# REJECT-NO-DROP: multicast, Mozilla/Firefox telemetry, known noise hosts and dead third-party sources
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN,api.btyjscl.com
+DOMAIN,speedv6.m.jd.com
+DOMAIN-SUFFIX,telemetry.mozilla.org
+DOMAIN-SUFFIX,ads.mozilla.org
+DOMAIN-SUFFIX,ads-img.mozilla.org
+DOMAIN-SUFFIX,merino.services.mozilla.com
+IP-CIDR,224.0.0.0/4,no-resolve
+DOMAIN,normandy.cdn.mozilla.net
+DOMAIN,firefox-settings-attachments.cdn.mozilla.net
+DOMAIN,content-signature-2.cdn.mozilla.net
+DOMAIN,prod.ohttp-gateway.prod.webservices.mozgcp.net
+DOMAIN,prod-games-particle.merino.prod.webservices.mozgcp.net
+DOMAIN-SUFFIX,firefox-portal-detection.com
+DOMAIN,ciscobinary.openh264.org
+IP-CIDR,121.205.88.174/32,no-resolve
