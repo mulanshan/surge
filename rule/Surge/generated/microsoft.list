@@ -10,8 +10,11 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list
 #   sha256: a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 671
-# Total unique rules: 671
+#   rules: 669
+# Excluded overlapping rules:
+# - DOMAIN-SUFFIX,edgesuite.net
+# - DOMAIN-SUFFIX,optimizely.com
+# Total unique rules: 669
 
 DOMAIN,vsmarketplacebadge.apphb.com
 DOMAIN-SUFFIX,1drv.com
@@ -189,7 +192,6 @@ DOMAIN-SUFFIX,dwh5.com
 DOMAIN-SUFFIX,dynamics.cn
 DOMAIN-SUFFIX,dynamics.com
 DOMAIN-SUFFIX,e-msedge.net
-DOMAIN-SUFFIX,edgesuite.net
 DOMAIN-SUFFIX,efproject.net
 DOMAIN-SUFFIX,elderscrolls.com
 DOMAIN-SUFFIX,engkoo.com
@@ -524,7 +526,6 @@ DOMAIN-SUFFIX,onmicrosoft.com
 DOMAIN-SUFFIX,onmschina.cn
 DOMAIN-SUFFIX,opentranslatorstothings.org
 DOMAIN-SUFFIX,opticsforthecloud.net
-DOMAIN-SUFFIX,optimizely.com
 DOMAIN-SUFFIX,orithegame.com
 DOMAIN-SUFFIX,osdinfra.net
 DOMAIN-SUFFIX,outingsapp.com

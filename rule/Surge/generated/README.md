@@ -31,21 +31,26 @@ scripts/generate-managed-surge-rules.py --refresh-sources --only microsoft --sou
 
 | ID | Compatibility file | Optimized files | Suggested policy | Unique rules |
 | --- | --- | --- | --- | ---: |
-| microsoft | `microsoft.list` | `microsoft.domainset` (664) + `microsoft.non-domain.list` (7) | `DIRECT` | 671 |
-| china-direct | `china-direct.list` | `china-direct.domainset` (3691) + `china-direct.non-domain.list` (69) | `DIRECT` | 3760 |
+| microsoft | `microsoft.list` | `microsoft.domainset` (662) + `microsoft.non-domain.list` (7) | `DIRECT` | 669 |
+| china-direct | `china-direct.list` | `china-direct.domainset` (3688) + `china-direct.non-domain.list` (69) | `DIRECT` | 3757 |
 | private-tracker | `private-tracker.list` | `private-tracker.domainset` (241) + `private-tracker.non-domain.list` (7) | `DIRECT` | 248 |
 | apple-bm7 | `apple-bm7.list` | - | `DIRECT` | 53 |
 | apple-sukka | `apple-sukka.list` | - | `DIRECT` | 35 |
+| youtube | `youtube.list` | `youtube.domainset` (176) + `youtube.non-domain.list` (11) | `视频` | 187 |
 | google | `google.list` | `google.domainset` (864) + `google.non-domain.list` (22) | `us` | 886 |
 | openai | `openai.list` | - | `us` | 35 |
 | claude | `claude.list` | - | `us` | 3 |
 | telegram | `telegram.list` | - | `Proxy` | 28 |
 | apple-tv | `apple-tv.list` | - | `流媒体` | 10 |
-| netflix | `netflix.list` | `netflix.domainset` (33) + `netflix.non-domain.list` (1125) | `Netflix` | 1158 |
+| netflix | `netflix.list` | `netflix.domainset` (32) + `netflix.non-domain.list` (1125) | `Netflix` | 1157 |
 | bahamut | `bahamut.list` | - | `台北` | 5 |
 | disney | `disney.list` | `disney.domainset` (172) + `disney.non-domain.list` (1) | `流媒体` | 173 |
 | hbo-usa | `hbo-usa.list` | - | `流媒体` | 24 |
 | prime-video | `prime-video.list` | - | `流媒体` | 18 |
-| streaming | `streaming.list` | `streaming.domainset` (258) + `streaming.non-domain.list` (63) | `自动` | 321 |
+| streaming | `streaming.list` | `streaming.domainset` (246) + `streaming.non-domain.list` (61) | `流媒体` | 307 |
+| stream-hk | `stream-hk.list` | - | `港区` | 20 |
+| stream-tw | `stream-tw.list` | - | `台区` | 33 |
+| stream-jp | `stream-jp.list` | - | `日区` | 35 |
+| stream-us | `stream-us.list` | - | `us` | 54 |
 | paypal | `paypal.list` | `paypal.domainset` (246) + `paypal.non-domain.list` (2) | `自动` | 248 |
 | global | `global.list` | `global.domainset` (1266) + `global.non-domain.list` (10) | `Proxy` | 1276 |

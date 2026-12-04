@@ -1,0 +1,27 @@
+# DIRECT: 115 cloud drive family, other domestic services, and mainland AI services not covered by china-direct
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN-SUFFIX,771885.xyz
+DOMAIN-SUFFIX,siliconflow.cn
+DOMAIN-SUFFIX,115.com
+DOMAIN-SUFFIX,115cdn.com
+DOMAIN-SUFFIX,115cdn.net
+DOMAIN-SUFFIX,anxia.com
+DOMAIN-SUFFIX,kimi.com
+DOMAIN-SUFFIX,doubao.com
+DOMAIN-SUFFIX,doubaoapps.com
+DOMAIN-SUFFIX,doubaocdn.com
+DOMAIN-SUFFIX,cozecdn.com
+DOMAIN-SUFFIX,qianwen.com
+DOMAIN-SUFFIX,qianwenai.com
+DOMAIN-SUFFIX,tongyi.com
+DOMAIN-SUFFIX,minimaxi.com
+DOMAIN-SUFFIX,hailuoai.com
+DOMAIN-SUFFIX,baichuan-ai.com
+DOMAIN-SUFFIX,klingai.com
+DOMAIN-SUFFIX,kling-ai.com
+DOMAIN-SUFFIX,deepseek.com
+DOMAIN-SUFFIX,deepseeksvc.com
+DOMAIN-SUFFIX,stepfun.com
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,jianying.com

@@ -1,0 +1,25 @@
+# Japan region-locked metadata/scraping sources (policy: Japan exit)
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN-SUFFIX,amazon.co.jp
+DOMAIN-SUFFIX,arzon.jp
+DOMAIN-SUFFIX,avbase.net
+DOMAIN-SUFFIX,dahlia-av.jp
+DOMAIN-SUFFIX,dlsite.com
+DOMAIN-SUFFIX,dlsite.jp
+DOMAIN-SUFFIX,dmm.co.jp
+DOMAIN-SUFFIX,dmm.com
+DOMAIN-SUFFIX,duga.jp
+DOMAIN-SUFFIX,faleno.jp
+DOMAIN-SUFFIX,fantia.jp
+DOMAIN-SUFFIX,gcolle.net
+DOMAIN-SUFFIX,getchu.com
+DOMAIN-SUFFIX,graphis.ne.jp
+DOMAIN-SUFFIX,gyutto.com
+DOMAIN-SUFFIX,km-produce.com
+DOMAIN-SUFFIX,mgstage.com
+DOMAIN-SUFFIX,pcolle.com
+DOMAIN-SUFFIX,prestige-av.com
+DOMAIN-SUFFIX,sod.co.jp
+DOMAIN-SUFFIX,unext.jp
+DOMAIN-SUFFIX,xcity.jp

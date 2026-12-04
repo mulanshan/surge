@@ -2,15 +2,18 @@
   "id": "youtube",
   "name": "YouTube",
   "output": "rule/Surge/generated/youtube.list",
-  "description": "YouTube service rules kept separate because the current profile routes them to 自动.",
-  "suggested_policy": "自动",
+  "description": "YouTube and YouTube Music split into O(1) DOMAIN-SET plus residual rules so the main profile can route them to 视频 ahead of broad Google rules, excluding shared Google gvt1/gvt2 CDNs.",
+  "suggested_policy": "视频",
   "suggested_options": [
-    "extended-matching",
-    "no-resolve"
+    "extended-matching"
   ],
   "included_rules": [],
-  "excluded_rules": [],
-  "unique_rule_count": 190,
+  "excluded_rules": [
+    "DOMAIN-SUFFIX,ggpht.cn",
+    "DOMAIN-SUFFIX,gvt1.com",
+    "DOMAIN-SUFFIX,gvt2.com"
+  ],
+  "unique_rule_count": 187,
   "sources": [
     {
       "name": "blackmatrix7 YouTube",
@@ -20,12 +23,12 @@
       "expected_sha256": "42274e143447066e26e1ebbf21ae03ce6efb40827f41e2775a84fb16d390713d",
       "license": "GPL-2.0-only",
       "license_url": "https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE",
-      "rule_count": 190,
+      "rule_count": 187,
       "tracking_url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/YouTube/YouTube.list"
     }
   ],
   "domain_set_output": "rule/Surge/generated/youtube.domainset",
   "non_domain_output": "rule/Surge/generated/youtube.non-domain.list",
-  "domain_set_rule_count": 179,
+  "domain_set_rule_count": 176,
   "non_domain_rule_count": 11
 }

@@ -10,9 +10,12 @@
 #   tracking: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list
 #   sha256: a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14
 #   license: GPL-2.0-only (https://github.com/blackmatrix7/ios_rule_script/blob/master/LICENSE)
-#   rules: 671
+#   rules: 669
+# Excluded overlapping rules:
+# - DOMAIN-SUFFIX,edgesuite.net
+# - DOMAIN-SUFFIX,optimizely.com
 # Artifact: Surge DOMAIN-SET (exact domains and leading-dot suffix domains only).
-# Total DOMAIN-SET entries: 664
+# Total DOMAIN-SET entries: 662
 
 vsmarketplacebadge.apphb.com
 .1drv.com
@@ -190,7 +193,6 @@ vsmarketplacebadge.apphb.com
 .dynamics.cn
 .dynamics.com
 .e-msedge.net
-.edgesuite.net
 .efproject.net
 .elderscrolls.com
 .engkoo.com
@@ -525,7 +527,6 @@ vsmarketplacebadge.apphb.com
 .onmschina.cn
 .opentranslatorstothings.org
 .opticsforthecloud.net
-.optimizely.com
 .orithegame.com
 .osdinfra.net
 .outingsapp.com

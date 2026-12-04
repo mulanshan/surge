@@ -1,0 +1,44 @@
+{
+  "id": "stream-us",
+  "name": "Streaming United States",
+  "output": "rule/Surge/generated/stream-us.list",
+  "description": "US region-locked streaming (Hulu, Peacock, Paramount+, Tubi, Pluto TV, Discovery+, SHOWTIME, Fox, Pandora, PBS); misplaced JP/HK rules are excluded.",
+  "suggested_policy": "us",
+  "suggested_options": [
+    "extended-matching"
+  ],
+  "included_rules": [
+    "DOMAIN-SUFFIX,crunchyroll.com",
+    "DOMAIN-SUFFIX,movetv.com",
+    "DOMAIN-SUFFIX,pandora.com",
+    "DOMAIN-SUFFIX,pbs.org",
+    "DOMAIN-SUFFIX,sling.com",
+    "DOMAIN-SUFFIX,vrv.co",
+    "USER-AGENT,Crunchyroll*",
+    "USER-AGENT,PBS*",
+    "USER-AGENT,Pandora*"
+  ],
+  "excluded_rules": [
+    "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+    "DOMAIN-SUFFIX,encoretvb.com",
+    "DOMAIN-SUFFIX,happyon.jp",
+    "DOMAIN-SUFFIX,hjholdings.jp",
+    "DOMAIN-SUFFIX,hulu.jp",
+    "USER-AGENT,TVer-Release*",
+    "USER-AGENT,encoreTVB*"
+  ],
+  "unique_rule_count": 54,
+  "sources": [
+    {
+      "name": "Sukka Streaming United States non-IP",
+      "url": null,
+      "snapshot": "rule/Surge/upstream/sukka/non_ip/stream_us.conf",
+      "sha256": "18995ff3d4b8f862951cf1987b16c38c718706b1e33b26a3b0db7ddc4b30b3e8",
+      "expected_sha256": "18995ff3d4b8f862951cf1987b16c38c718706b1e33b26a3b0db7ddc4b30b3e8",
+      "license": "AGPL-3.0-only",
+      "license_url": "https://ruleset.skk.moe/LICENSE",
+      "rule_count": 45,
+      "tracking_url": "https://ruleset.skk.moe/List/non_ip/stream_us.conf"
+    }
+  ]
+}

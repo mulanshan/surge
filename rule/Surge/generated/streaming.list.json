@@ -2,16 +2,30 @@
   "id": "streaming",
   "name": "Streaming Common",
   "output": "rule/Surge/generated/streaming.list",
-  "description": "Common streaming services currently routed to 自动 in the main profile.",
-  "suggested_policy": "自动",
+  "description": "Common streaming services routed to the 流媒体 group in the main profile; region-locked services are matched earlier by stream-hk/tw/jp/us and TikTok is routed by social.list.",
+  "suggested_policy": "流媒体",
   "suggested_options": [
     "extended-matching"
   ],
   "included_rules": [],
   "excluded_rules": [
-    "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe"
+    "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
+    "DOMAIN-SUFFIX,byteoversea.com",
+    "DOMAIN-SUFFIX,ibytedtos.com",
+    "DOMAIN-SUFFIX,ipstatp.com",
+    "DOMAIN-SUFFIX,isnssdk.com",
+    "DOMAIN-SUFFIX,muscdn.com",
+    "DOMAIN-SUFFIX,musical.ly",
+    "DOMAIN-SUFFIX,tik-tokapi.com",
+    "DOMAIN-SUFFIX,tiktok.com",
+    "DOMAIN-SUFFIX,tiktok.us",
+    "DOMAIN-SUFFIX,tiktokv.com",
+    "DOMAIN-SUFFIX,tiktokv.us",
+    "DOMAIN-SUFFIX,tiktokw.com",
+    "DOMAIN-KEYWORD,-tiktokcdn-com",
+    "USER-AGENT,TikTok*"
   ],
-  "unique_rule_count": 321,
+  "unique_rule_count": 307,
   "sources": [
     {
       "name": "Sukka Streaming non-IP",
@@ -21,12 +35,12 @@
       "expected_sha256": "e35f4e37b3e1a39c6c2a1c09750299c4318feb72b65a6e79a18b4a2b39f44ce6",
       "license": "AGPL-3.0-only",
       "license_url": "https://ruleset.skk.moe/LICENSE",
-      "rule_count": 321,
+      "rule_count": 307,
       "tracking_url": "https://ruleset.skk.moe/List/non_ip/stream.conf"
     }
   ],
   "domain_set_output": "rule/Surge/generated/streaming.domainset",
   "non_domain_output": "rule/Surge/generated/streaming.non-domain.list",
-  "domain_set_rule_count": 258,
-  "non_domain_rule_count": 63
+  "domain_set_rule_count": 246,
+  "non_domain_rule_count": 61
 }

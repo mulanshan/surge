@@ -1,0 +1,14 @@
+# Oyunfor + PayTR + Visa/Mastercard 3DS over IPv4-only direct (PayTR has no IPv6)
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN-SUFFIX,oyunfor.com
+DOMAIN-SUFFIX,paytr.com
+DOMAIN-SUFFIX,bkm.com.tr
+DOMAIN-SUFFIX,isbank.com.tr
+DOMAIN-SUFFIX,cardinalcommerce.com
+DOMAIN-SUFFIX,visa.com
+DOMAIN-SUFFIX,verifiedbyvisa.com
+DOMAIN-SUFFIX,arcot.com
+DOMAIN-SUFFIX,modirum.com
+DOMAIN-SUFFIX,mastercard.com
+DOMAIN-SUFFIX,mastercard.us

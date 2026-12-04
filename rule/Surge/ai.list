@@ -1,3 +1,7 @@
+# Foreign AI services only. Mainland-China AI services (Qwen/Tongyi, Kimi, Doubao, Coze CN, Zhipu, MiniMax CN,
+# Hailuo, Baichuan, Metaso, Yiyan, Xinghuo, Hunyuan, Yuanbao, Trae CN, Kling) are intentionally excluded so they
+# fall through to the domestic DIRECT rules. International editions (qwen.ai, kimi.ai, coze.com, z.ai, minimax.io,
+# trae.ai) stay here.
 # AI / LLM / Coding
 #
 # Non-OpenAI AI services live here. Keep OpenAI / ChatGPT / GPT rules in
@@ -121,7 +125,6 @@ DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,q-fips.us-gov-east-1.amazonaws.com
 DOMAIN,q-fips.us-gov-west-1.amazonaws.com
 DOMAIN-SUFFIX,trae.ai
-DOMAIN-SUFFIX,trae.cn
 DOMAIN-SUFFIX,marscode.com
 DOMAIN-SUFFIX,coderabbit.ai
 DOMAIN,coderabbit.gallery.vsassets.io
@@ -173,45 +176,25 @@ DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,minimax.io
-DOMAIN-SUFFIX,klingai.com
-DOMAIN-SUFFIX,kling-ai.com
 
 # Chinese AI services also use us in the personal all-AI policy (DeepSeek is omitted to stay DIRECT).
 # Limit cloud-vendor matches to their AI products.
 DOMAIN-SUFFIX,qwen.ai
 DOMAIN-SUFFIX,qwenlm.ai
-DOMAIN-SUFFIX,qianwen.com
-DOMAIN-SUFFIX,qianwenai.com
-DOMAIN-SUFFIX,tongyi.com
-DOMAIN-SUFFIX,qianwen.aliyun.com
-DOMAIN-SUFFIX,tongyi.aliyun.com
-DOMAIN,dashscope.aliyuncs.com
 DOMAIN,dashscope-intl.aliyuncs.com
-DOMAIN-SUFFIX,kimi.com
 DOMAIN-SUFFIX,kimi.ai
 DOMAIN-SUFFIX,moonshot.ai
-DOMAIN-SUFFIX,moonshot.cn
-DOMAIN-SUFFIX,doubao.com
-DOMAIN-SUFFIX,doubaoapps.com
-DOMAIN-SUFFIX,doubaocdn.com
 DOMAIN-SUFFIX,coze.com
-DOMAIN-SUFFIX,coze.cn
-DOMAIN-SUFFIX,cozecdn.com
 DOMAIN-SUFFIX,z.ai
-DOMAIN-SUFFIX,bigmodel.cn
-DOMAIN-SUFFIX,chatglm.cn
-DOMAIN-SUFFIX,zhipuai.cn
-DOMAIN-SUFFIX,minimaxi.com
-DOMAIN-SUFFIX,hailuoai.com
-DOMAIN-SUFFIX,baichuan-ai.com
-DOMAIN-SUFFIX,metaso.cn
-DOMAIN-SUFFIX,codebuddy.cn
-DOMAIN-SUFFIX,workbuddy.cn
-DOMAIN-SUFFIX,yiyan.baidu.com
-DOMAIN-SUFFIX,xinghuo.xfyun.cn
-DOMAIN-SUFFIX,hunyuan.tencent.com
-DOMAIN-SUFFIX,yuanbao.tencent.com
-DOMAIN-SUFFIX,yuanqi.tencent.com
 
 # OpenAI supplements not yet present in the pinned upstream OpenAI baseline
 DOMAIN-SUFFIX,sora.com
+
+# Additional foreign AI endpoints (cross-checked against Sukka's ai.conf)
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,chatgpt.site
+DOMAIN-SUFFIX,clau.de
+DOMAIN,claude.site
+DOMAIN,cloud.zed.dev
+DOMAIN,api.jetbrains.ai
+DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com

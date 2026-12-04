@@ -1,0 +1,14 @@
+# Build/package mirrors (Debian/Ubuntu/Alpine/PostgreSQL/PyPI/npm/crates/Go) (policy: auto-fallback group)
+# Policy is chosen by the profile, not by this file.
+
+DOMAIN-SUFFIX,deb.debian.org
+DOMAIN-SUFFIX,security.debian.org
+DOMAIN-SUFFIX,archive.ubuntu.com
+DOMAIN-SUFFIX,security.ubuntu.com
+DOMAIN-SUFFIX,dl-cdn.alpinelinux.org
+DOMAIN-SUFFIX,pypi.org
+DOMAIN-SUFFIX,files.pythonhosted.org
+DOMAIN-SUFFIX,registry.npmjs.org
+DOMAIN-SUFFIX,crates.io
+DOMAIN-SUFFIX,proxy.golang.org
+DOMAIN-SUFFIX,apt.postgresql.org
