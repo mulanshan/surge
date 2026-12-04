@@ -41,6 +41,7 @@ FORBIDDEN_TOKENS = {
     "volces.com",
     "pgdt.gtimg.cn",
     "scorecardresearch.com",
+    "id6.me",
 }
 EXPECTED_FANQIE_RULES = {
     "log0-applog-lq.fqnovel.com",
@@ -90,6 +91,13 @@ EXPECTED_WEB_ENTRIES = {
     ".appier.net",
     ".crwdcntrl.net",
     ".creativecdn.com",
+    ".adkwai.com",
+    ".beizi.biz",
+    ".miaozhen.com",
+    ".gsspat.jp",
+    ".whitetrafsa.com",
+    ".puata.info",
+    ".3lift.com",
 }
 
 

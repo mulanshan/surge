@@ -45,7 +45,12 @@ dig.bdurl.net
 # 国内移动广告交易平台与聚合 SDK。均由真机流量与 anti-AD / AdGuard / HaGeZi 交叉确认，不含 mmstat 等混合验证域。
 .tanx.com
 .adukwai.com
+.adkwai.com
 .anythinktech.com
+.beizi.biz
+.hubcloud.com.cn
+.miaozhen.com
+.reachmax.cn
 open.e.kuaishou.com
 dc.sigmob.cn
 mobads.baidu.com
@@ -84,6 +89,20 @@ mon3-misc.fqnovel.com
 .appier.net
 .crwdcntrl.net
 .creativecdn.com
+.gsspat.jp
+.gssprt.jp
+.genieesspv.jp
+.gsspcln.jp
+.i-mobile.co.jp
+.adingo.jp
+.im-apps.net
+.ladsp.com
+.adpon.jp
+.socdm.com
+.uncn.jp
+.vm5apis.com
+.tagtoo.co
+.ad2iction.com
 
 # 通用网页程序化广告与推荐网络。均由 anti-AD、AdGuard DNS 与 HaGeZi Pro 三方交叉确认。
 .ad.gt
@@ -113,6 +132,20 @@ mon3-misc.fqnovel.com
 .taboola.com
 .taboolasyndication.com
 .triplelift.com
+.3lift.com
+.1rx.io
+.33across.com
+.a-mo.net
+.admanmedia.com
+.impactify.media
+.indexww.com
+.onetag-sys.com
+.pbstck.com
+.presage.io
+.smilewanted.com
+.sparteo.com
+.stackadapt.com
+.yellowblue.io
 .yieldmo.com
 .zemanta.com
 
@@ -128,6 +161,11 @@ mon3-misc.fqnovel.com
 .trafficjunky.com
 .trafficstars.com
 .tsyndicate.com
+.adskeeper.com
+.puata.info
+.pubadx.one
+.whitetrafsa.com
+.xxxivjmp.com
 
 # 2026-07-13 iPhone 网页真机日志确认的广告像素、素材与跳转入口。
 # 不加入同批出现的正文、播放器、Cloudflare 验证、推荐接口与媒体 CDN。
