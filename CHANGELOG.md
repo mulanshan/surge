@@ -3,6 +3,13 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-04
+
+Surge Mac 6.13.0 (13000, Core `6013000`, protocol `46`) upgrade audit across Mac, iPhone / iPad `6.0.1 (4037)` and Apple TV `6.0.1 (4039)` (Core `6012000`):
+
+- Corrected `local-surge-control/SKILL.md` and `references/surge-control-reference.md`: `DMIT-ATV.conf` keeps `allow-wifi-access = true` (with `proxy-restricted-to-lan = true`) because the Apple TV is the LAN proxy gateway `192.168.50.107:6152` / `:6153` for the `mulanshan` containers; only `DMIT.conf` keeps `false`. The 2026-11-25 entry below that recorded `DMIT-ATV.conf` `allow-wifi-access = false` was inaccurate.
+- Removed the now-ignored `loglevel` / `log-file-size-limit` keys from `DMIT-Mac.conf` and moved them to Mac per-device Diagnostic Settings (`log-level warning`, `log-file-size-limit 100`); `DMIT.conf` / `DMIT-ATV.conf` keep them until iOS/tvOS reach Core `6013000`. Added a 6.13 notes section to the reference.
+
 ## 2026-11-26
 
 Aligned cookie-bearing routes with the live mulanshan server proxy gateway after a Mac / iOS / tvOS + server exit audit (exit endpoints compared by hash: Surge `us` == `[DMIT] dmit-us`, `ECS国际` == `[ECS] ECS国际`, `hinet` == `[HiNet] tw-hinet`):

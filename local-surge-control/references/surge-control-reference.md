@@ -353,9 +353,38 @@ iPhone and iPad upgraded to Surge 6:
   `DMIT-ATV.conf`.
 - **Surge 6 profile hygiene (2026-11-25)**: All three `[General]` shells use
   Surge 6's `block-quic = per-policy` (`auto` remains accepted as a cross-version
-  alias), `DMIT.conf` and `DMIT-ATV.conf` keep `allow-wifi-access = false`
-  (Ponte uses `:6208` independently; redeploy `DMIT-ATV.conf` from Surge iOS to
-  persist `[General]` changes on tvOS), shared rules live exclusively in
+  alias), `DMIT.conf` keeps `allow-wifi-access = false` (Ponte uses `:6208`
+  independently), while `DMIT-ATV.conf` keeps `allow-wifi-access = true` with
+  `proxy-restricted-to-lan = true` because the Apple TV serves the LAN proxy
+  gateway `192.168.50.107:6152` / `:6153` for the `mulanshan` containers
+  (corrected 2026-12-04; the earlier "`DMIT-ATV.conf` = `false`" note was
+  wrong and contradicted the live profile; redeploy `DMIT-ATV.conf` from Surge
+  iOS to persist `[General]` changes on tvOS), shared rules live exclusively in
   `DMIT-Common.dconf` rather than outer shell `[Rule]` sections, and `DOMAIN-SET`
   lines specify `update-interval=86400` so tvOS/iOS refresh `.domainset` payloads
   daily alongside `RULE-SET` lists.
+
+## Surge Mac 6.13.0 / Per-Device Diagnostic Settings Notes
+
+Verified on 2026-12-04 against local Mac (`6.13.0`, build `13000`, Core
+`6013000`, controller protocol `46`, Beta update channel; stable channel is
+still `6.12.0`), while iPhone / iPad `6.0.1 (4037)` and Apple TV `6.0.1 (4039)`
+remain on Core `6012000` / protocol `45`:
+
+- **Cross-version rule**: Mac Core is now one release ahead of iOS/tvOS. Put any
+  6.13-only `[General]` keys (e.g. `vif-lockdown`) or proxy parameters
+  (`client-fingerprint`, `ech-config`) in `DMIT-Mac.conf` only, never in shared
+  `DMIT-Common.dconf`, until iOS/tvOS report Core `6013000`.
+- **Diagnostic settings are per device**: 6.13 ignores the profile keys
+  `loglevel`, `log-file-size-limit`, `debug-cpu-usage` and `debug-memory-usage`
+  and strips them on save. They were removed from `DMIT-Mac.conf` (`[General]`
+  is now 23 lines) and set locally with
+  `surge-cli diagnostic-setting set log-level warning` and
+  `surge-cli diagnostic-setting set log-file-size-limit 100`. Keep `loglevel` /
+  `log-file-size-limit` in `DMIT.conf` and `DMIT-ATV.conf` until iOS/tvOS reach
+  Core `6013000` (they are still honored there), then delete them and use the
+  iOS "More → Diagnostic" page per device.
+- **Remote 6012000 limits**: `diagnostic-setting` returns `Unknown controller
+  command` on iOS/tvOS 6.0.1, and `module list` remains unsupported on tvOS.
+- **Do not switch iOS/tvOS to DoH3 yet**: 6.13 fixes DNS-over-HTTP/3 servers
+  hanging after many lookups; Core `6012000` still has that bug.
