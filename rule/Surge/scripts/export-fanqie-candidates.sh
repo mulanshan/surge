@@ -270,7 +270,7 @@ candidate_path = Path(sys.argv[4])
 report_path = Path(sys.argv[5])
 source_label = sys.argv[6]
 
-rules_paths = [root / "rewrite" / "Surge" / "basic-adblock.sgmodule"]
+rules_paths = [root / "rule" / "Surge" / "adblock.domainset"]
 
 TOPIC_RE = re.compile(
     r"fqnovel|fanqie|snssdk|zijieapi|byteimg|bdurl|applog|bytegecko|pangolin|"

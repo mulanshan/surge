@@ -1,0 +1,147 @@
+# 基础去广告域名集（Surge DOMAIN-SET）
+# 常见网页广告、移动广告联盟、弹窗跳转网络、智能电视 ACR 遥测与真机日志确认的精确应用规则。
+# 用法：DOMAIN-SET,https://mulanshan.github.io/surge/rule/Surge/adblock.domainset,REJECT,extended-matching,"update-interval=86400"
+# 更新日期：2026-12-04
+# Google / AdMob 广告网络。来自 iPhone 请求日志与 Mac 月度流量统计。
+.doubleclick.net
+.doubleclick-cn.net
+.googleadservices.com
+.googlesyndication.com
+.googleadsserving.cn
+.app-ads-services.com
+
+# 腾讯广告 SDK（优量汇 / GDT）。只拦明确广告入口，不拒绝 qq.com / e.qq.com / gdtimg.com 整域。
+a.gdt.qq.com
+c.gdt.qq.com
+mi.gdt.qq.com
+rpt.gdt.qq.com
+v.gdt.qq.com
+win.gdt.qq.com
+sdk.e.qq.com
+sdkreport.e.qq.com
+tangram.e.qq.com
+api.iegadp.qq.com
+
+# 穿山甲 / 字节广告 SDK 与广告素材。专用穿山甲 SDK/DSP 域整域拒绝，保留 snssdk、zijieapi、byteimg 主域及混合用途接口。
+.pangolin-sdk-toutiao.com
+.pangolin-sdk-toutiao-b.com
+.pangolin-sdk-toutiao-b1.com
+.pangolin-sdk-toutiao-p.com
+.pangolin-sdk-toutiao1.com
+.pangolin-dsp-toutiao.com
+sf3-be-pack.pglstatp-toutiao.com
+sf3-fe-tos.pglstatp-toutiao.com
+ads3-normal.zijieapi.com
+ads5-normal.zijieapi.com
+ads3-normal-lq.zijieapi.com
+ads5-normal-lq.zijieapi.com
+ads3-normal-hl.zijieapi.com
+ads5-normal-hl.zijieapi.com
+p3-ad-sign.byteimg.com
+p6-ad-sign.byteimg.com
+p9-ad-sign.byteimg.com
+dig.bdurl.net
+
+# 国内移动广告交易平台与聚合 SDK。均由真机流量与 anti-AD / AdGuard / HaGeZi 交叉确认，不含 mmstat 等混合验证域。
+.tanx.com
+.adukwai.com
+.anythinktech.com
+open.e.kuaishou.com
+dc.sigmob.cn
+mobads.baidu.com
+mobads-logs.baidu.com
+wn.pos.baidu.com
+
+# 番茄小说规则。只拦真机日志确认的 log / rtlog / mon 精确主机，不碰阅读、图片、听书或视频域名。
+log0-applog-lq.fqnovel.com
+log3-applog.fqnovel.com
+log3-applog-lq.fqnovel.com
+log5-applog.fqnovel.com
+log5-applog-lq.fqnovel.com
+rtlog3-applog.fqnovel.com
+rtlog3-applog-lq.fqnovel.com
+rtlog5-applog.fqnovel.com
+rtlog5-applog-lq.fqnovel.com
+mon11-misc-lq.fqnovel.com
+mon11-misc.fqnovel.com
+mon3-misc-lq.fqnovel.com
+mon3-misc.fqnovel.com
+
+# 本机浏览器与海外应用中持续出现的独立广告投放网络。
+.adnxs.com
+.adnxs-simple.com
+.adsafeprotected.com
+.ad-score.com
+.ad-m.net
+.adkernel.com
+.teads.tv
+.ads-pixiv.net
+.ad-stir.com
+.ads-twitter.com
+.paypal-ads.com
+.alphonso.tv
+.admaster.cc
+.appier.net
+.crwdcntrl.net
+.creativecdn.com
+
+# 通用网页程序化广告与推荐网络。均由 anti-AD、AdGuard DNS 与 HaGeZi Pro 三方交叉确认。
+.ad.gt
+.ad-delivery.net
+.amazon-adsystem.com
+.adsrvr.org
+.adform.net
+.bidswitch.net
+.casalemedia.com
+.criteo.com
+.criteo.net
+.doubleverify.com
+.lijit.com
+.media.net
+.mfadsrvr.com
+.mgid.com
+.moatads.com
+.openx.net
+.openxcdn.net
+.outbrain.com
+.pubmatic.com
+.quantserve.com
+.revcontent.com
+.rubiconproject.com
+.sharethrough.com
+.smartadserver.com
+.taboola.com
+.taboolasyndication.com
+.triplelift.com
+.yieldmo.com
+.zemanta.com
+
+# 网页弹窗、跳转与高风险广告网络。只拦独立广告基础设施，不碰页面主站或媒体 CDN。
+.adsterra.com
+.exoclick.com
+.exdynsrv.com
+.exosrv.com
+.juicyads.com
+.popads.net
+.popcash.net
+.propellerads.com
+.trafficjunky.com
+.trafficstars.com
+.tsyndicate.com
+
+# 2026-07-13 iPhone 网页真机日志确认的广告像素、素材与跳转入口。
+# 不加入同批出现的正文、播放器、Cloudflare 验证、推荐接口与媒体 CDN。
+.godkc.com
+.mavrtracktor.com
+.rallytrck.website
+.rmishe.com
+.snaptrckr.fun
+.uuidksinc.net
+.xxxviiijmp.com
+cm.pxltag.com
+creative.marzaent.com
+go.marzaent.com
+creative.mayzaent.com
+go.mayzaent.com
+creative.myavlive.com
+go.myavlive.com

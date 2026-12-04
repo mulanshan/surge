@@ -519,11 +519,11 @@ class RepositoryInvariantTests(unittest.TestCase):
             self.assertEqual(lines, payloads[baseline_name], f"{name} diverged from {baseline_name}")
 
     def test_fanqie_compatibility_list_matches_safe_basic_subset(self):
-        basic_lines = (ROOT / "rewrite/Surge/basic-adblock.sgmodule").read_text(encoding="utf-8").splitlines()
+        basic_lines = (ROOT / "rule/Surge/adblock.domainset").read_text(encoding="utf-8").splitlines()
         expected = {
-            ",".join(line.split(",")[:2])
+            f"DOMAIN,{line.strip()}"
             for line in basic_lines
-            if line.startswith("DOMAIN,") and line.split(",")[1].endswith(".fqnovel.com")
+            if line.strip() and not line.startswith(("#", ".")) and line.strip().endswith(".fqnovel.com")
         }
         compatibility = {
             line

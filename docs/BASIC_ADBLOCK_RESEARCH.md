@@ -1,11 +1,10 @@
 # 基础去广告模块：调研、日志证据与维护边界
 
-更新时间：2026-11-13
+更新时间：2026-12-04
 
 ## 结论
 
-仓库以后只保留一个通用入口：`rewrite/Surge/basic-adblock.sgmodule`。它只做域名级
-`REJECT`，不包含 JavaScript、MITM、URL Rewrite、Map Local、IP 规则或宽泛关键词。
+仓库自 2026-12-04 起将纯域名基础去广告层正式收敛为 Surge 原生 `DOMAIN-SET`：`rule/Surge/adblock.domainset`（原纯规则模块 `rewrite/Surge/basic-adblock.sgmodule` 已退役删除，仅含 `[MITM]` / `[Script]` 的 App 专用模块保留在 `rewrite/Surge/`）。它只做域名级 `REJECT`（无 JavaScript、MITM、URL Rewrite、Map Local、IP 规则或宽泛关键词），由 `DMIT-Common.dconf` 统一挂载，Mac / iOS / Apple TV 全屋网关三端自动同步并支持 `update-interval=86400` 静默更新。
 2026-07-13 的网页强化版把规则从 44 条扩展到 94 条；2026-11-13 结合 iPhone 与 Mac 实时
 `traffic-stat-host` / `rule match` 审计及 anti-AD、AdGuard DNS、HaGeZi Pro 三方交叉复核，
 进一步将规则扩展到 **119 条**：补齐了真机实测漏网并误走代理的字节穿山甲轮换域、国内主流移动广告
@@ -16,7 +15,7 @@ YouTube、Instagram、高德地图、扫描全能王、京东等确实需要路�
 旧番茄 Self 的 URL Rewrite 与 MITM 随专用模块删除而取消；这是有意缩小证书解密范围，代价是部分路径级广告
 可能不再处理，后续只根据脱敏真机日志补充安全的精确域名规则。
 
-早期兼容模块 `rewrite/Surge/fanqie-novel-adblock.sgmodule` 已于 2026-11-11 正式退役并删除，仓库仅保留 `rewrite/Surge/basic-adblock.sgmodule` 唯一模块入口。旧 `rule/Surge/fanqie-novel-adblock.list` 只为已有规则引用兼容保留，内容同步收敛为当前基础模块中已确认的番茄精确日志主机，主配置不再引用。
+早期兼容模块 `rewrite/Surge/fanqie-novel-adblock.sgmodule`（2026-11-11 退役）与 `rewrite/Surge/basic-adblock.sgmodule`（2026-12-04 退役）均已删除，通用广告域名唯一入口为 `rule/Surge/adblock.domainset`。旧 `rule/Surge/fanqie-novel-adblock.list` 只为已有规则引用兼容保留，内容同步收敛为已确认的番茄精确日志主机，主配置不再引用。
 
 ## Surge 官方约束
 

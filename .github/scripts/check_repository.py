@@ -53,6 +53,7 @@ EXPECTED_SCRIPT_MODULE_PATHS = frozenset(
 RETIRED_MODULE_FILES = {
     "instagram-feed-self.sgmodule",
     "fanqie-novel-adblock.sgmodule",
+    "basic-adblock.sgmodule",
 }
 # These frozen files intentionally preserve old public URLs while YouTube rules
 # are merged into rule/Surge/generated/google.{list,domainset,non-domain.list}
