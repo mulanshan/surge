@@ -1,5 +1,5 @@
 # DEPRECATED: compatibility URL for old configurations.
-# New configurations must install rewrite/Surge/basic-adblock.sgmodule instead.
+# New configurations must load rule/Surge/adblock.domainset with REJECT instead.
 # To avoid mixed-purpose false positives, this compatibility ruleset now mirrors
 # only the exact Fanqie log / rtlog / mon hosts from the Basic AdBlock module.
 DOMAIN,log0-applog-lq.fqnovel.com

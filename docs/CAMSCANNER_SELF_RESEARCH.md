@@ -4,7 +4,7 @@
 
 ## 设计定位
 
-本仓库将跨应用通用广告网络（Google / AdMob、优量汇 GDT 等）统一收归 `rewrite/Surge/basic-adblock.sgmodule`，`rewrite/Surge/camscanner-self.sgmodule` 只负责合合信息（INTSIG / CamScanner）第一方的开屏、广告配置、页面运营位、新功能强推弹窗与遥测采集域名。
+本仓库将跨应用通用广告网络（Google / AdMob、优量汇 GDT 等）统一收归 `rule/Surge/adblock.domainset`，`rewrite/Surge/camscanner-self.sgmodule` 只负责合合信息（INTSIG / CamScanner）第一方的开屏、广告配置、页面运营位、新功能强推弹窗与遥测采集域名。
 
 - 模块：`rewrite/Surge/camscanner-self.sgmodule`
 - 脚本：`rewrite/Surge/scripts/camscanner/camscanner-self.response.js`

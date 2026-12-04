@@ -10,8 +10,8 @@
 ## 目录
 
 - [公开使用](#公开使用)
-- [rewrite / Surge（模块）](#rewrite--surge)：[YouTube](#youtube) · [Instagram](#instagram) · [高德地图](#高德地图) · [扫描全能王](#扫描全能王) · [基础去广告模块](#基础去广告模块) · [京东](#京东) · [微信](#微信) · [小红书](#小红书) · [微博](#微博) · [哔哩哔哩](#哔哩哔哩)
-- [rule / Surge（规则）](#rule--surge)：[自托管生成镜像](#自托管生成镜像) · [AI / LLM / Coding](#ai--llm--coding) · [海外社交平台](#海外社交平台) · [海外网页视频](#海外网页视频) · [购物与地区支付](#购物与地区支付) · [Apple 系统服务](#apple-系统服务) · [豆瓣](#豆瓣) · [TMDb](#tmdb) · [Docker / OCI](#docker--oci-镜像拉取) · [番茄小说](#番茄小说回国分流) · [示例配置](#示例配置)
+- [rewrite / Surge（模块）](#rewrite--surge)：[YouTube](#youtube) · [Instagram](#instagram) · [高德地图](#高德地图) · [扫描全能王](#扫描全能王) · [京东](#京东) · [微信](#微信) · [小红书](#小红书) · [微博](#微博) · [哔哩哔哩](#哔哩哔哩)
+- [rule / Surge（规则）](#rule--surge)：[基础去广告域名集](#基础去广告域名集) · [自托管生成镜像](#自托管生成镜像) · [AI / LLM / Coding](#ai--llm--coding) · [海外社交平台](#海外社交平台) · [海外网页视频](#海外网页视频) · [购物与地区支付](#购物与地区支付) · [Apple 系统服务](#apple-系统服务) · [豆瓣](#豆瓣) · [TMDb](#tmdb) · [Docker / OCI](#docker--oci-镜像拉取) · [番茄小说](#番茄小说回国分流) · [示例配置](#示例配置)
 - [日志导出与候选规则开发](#日志导出与候选规则开发)
 - [授权与第三方来源](#授权与第三方来源)
 - 变更历史：[CHANGELOG.md](CHANGELOG.md)
@@ -164,7 +164,7 @@ https://raw.githubusercontent.com/mulanshan/surge/main/rewrite/Surge/camscanner-
 - 清理启动弹窗、运营活动、广告配置、页面运营位、新功能弹窗、推荐广告和营销位 JSON 容器
 - 对明显广告/统计路径和真机出现的 `upload_ad_record` 使用 Map Local 返回空响应
 - 保留账号、云同步、OCR、PDF 转换、购买校验和主业务接口
-- Google、腾讯等跨 App 广告域名统一由“基础去广告模块”处理
+- Google、腾讯等跨 App 广告域名统一由主配置 `rule/Surge/adblock.domainset` 处理
 - AppsFlyer、Adjust、`app-measurement.com`、火山 APM 等归因/遥测默认不再全局拦截
 
 安全边界：
@@ -176,20 +176,19 @@ https://raw.githubusercontent.com/mulanshan/surge/main/rewrite/Surge/camscanner-
 - 不整域拒绝或 MITM `intsig.net`、`camscanner.com`
 - 不修改 `purchase/cs/query_property` 等会员、订阅、订单、额度、收据接口
 
-### 基础去广告模块
+### 基础去广告域名集
 
-文件：[rewrite/Surge/basic-adblock.sgmodule](rewrite/Surge/basic-adblock.sgmodule)
+文件：[rule/Surge/adblock.domainset](rule/Surge/adblock.domainset)
 
-唯一推荐安装地址：
+推荐在共享主配置 `[Rule]` 中引用（三端自动同步，支持每日静默热更新与 Surge 标准 `REJECT` 防重试风暴保护）：
 
-```text
-https://raw.githubusercontent.com/mulanshan/surge/main/rewrite/Surge/basic-adblock.sgmodule
+```ini
+DOMAIN-SET,https://mulanshan.github.io/surge/rule/Surge/adblock.domainset,REJECT,extended-matching,"update-interval=86400"
 ```
 
-这是以后统一使用的去广告入口。主配置 `[Rule]` 不再手工添加去广告 ruleset；模块集中维护跨 App
-广告网络和少量日志确认的精确应用规则，模块规则由 Surge 自动插入主配置规则顶部。
+原纯域名模块 `rewrite/Surge/basic-adblock.sgmodule` 已退役并转为 Surge 原生 `DOMAIN-SET`（`O(1)` 哈希匹配），避免多设备（Mac / iPhone / Apple TV）模块开关不同步导致漏拦；仅需 `[MITM]` / `[Script]` 的 9 个 App 专用模块保留在 `rewrite/Surge/`（按 `#!category=国内净化` 与 `#!category=海外净化` 分组）。
 
-当前范围（120 条精确规则）：
+当前范围（125 条精确域名 / 后缀）：
 
 - Google / AdMob 广告：DoubleClick（`doubleclick.net`、`doubleclick-cn.net`）、Google Ad Services、Google Syndication、`app-ads-services.com` 等
 - 腾讯广告 SDK：GDT / 优量汇的明确广告入口（`a/c/mi/rpt/v/win.gdt.qq.com`、`sdk/sdkreport/tangram.e.qq.com` 等）
@@ -551,7 +550,7 @@ rule/Surge/scripts/export-fanqie-candidates.sh --input /private/tmp/ios-surge-re
 开发原则：
 
 - 新域名先进入候选或观察，不直接整域拦截
-- 跨 App 广告网络和真机确认的番茄精确日志主机进入 `rewrite/Surge/basic-adblock.sgmodule`
+- 跨 App 广告网络和真机确认的番茄精确日志主机进入 `rule/Surge/adblock.domainset`
 - 番茄主业务、账号、内容、图片、视频和路径级候选不进入基础模块
 - `bytegecko`、`douyinpic`、`ecombdimg`、`ydycdn` 等 CDN/图片/动态资源域名默认观察，确认和广告强相关后再精确单域拦截
 

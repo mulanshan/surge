@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Validate the canonical and legacy Basic AdBlock Surge modules."""
+"""Validate the canonical Basic AdBlock Surge DOMAIN-SET and retired modules."""
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CANONICAL = ROOT / "rewrite/Surge/basic-adblock.sgmodule"
-LEGACY = ROOT / "rewrite/Surge/fanqie-novel-adblock.sgmodule"
+CANONICAL = ROOT / "rule/Surge/adblock.domainset"
+RETIRED_MODULES = (
+    ROOT / "rewrite/Surge/fanqie-novel-adblock.sgmodule",
+    ROOT / "rewrite/Surge/basic-adblock.sgmodule",
+)
 README = ROOT / "README.md"
 CAMSCANNER = ROOT / "rewrite/Surge/camscanner-self.sgmodule"
 
-FORBIDDEN_SECTIONS = {"[Script]", "[MITM]", "[URL Rewrite]", "[Map Local]"}
+DOMAINSET_LINE_RE = re.compile(r"^\.?[A-Za-z0-9][A-Za-z0-9._-]*$")
 FORBIDDEN_TOKENS = {
     "fanqienovel.com",
     "fqnovelpic.com",
@@ -53,104 +57,93 @@ EXPECTED_FANQIE_RULES = {
     "mon3-misc-lq.fqnovel.com",
     "mon3-misc.fqnovel.com",
 }
-EXPECTED_WEB_RULES = {
-    "DOMAIN-SUFFIX,amazon-adsystem.com,REJECT",
-    "DOMAIN-SUFFIX,adsrvr.org,REJECT",
-    "DOMAIN-SUFFIX,criteo.com,REJECT",
-    "DOMAIN-SUFFIX,outbrain.com,REJECT",
-    "DOMAIN-SUFFIX,pubmatic.com,REJECT",
-    "DOMAIN-SUFFIX,taboola.com,REJECT",
-    "DOMAIN-SUFFIX,tsyndicate.com,REJECT",
-    "DOMAIN-SUFFIX,uuidksinc.net,REJECT",
-    "DOMAIN-SUFFIX,mavrtracktor.com,REJECT",
-    "DOMAIN-SUFFIX,rallytrck.website,REJECT",
-    "DOMAIN-SUFFIX,snaptrckr.fun,REJECT",
-    "DOMAIN,cm.pxltag.com,REJECT",
-    "DOMAIN,creative.marzaent.com,REJECT",
-    "DOMAIN,go.marzaent.com,REJECT",
-    "DOMAIN,creative.mayzaent.com,REJECT",
-    "DOMAIN,go.mayzaent.com,REJECT",
-    "DOMAIN,creative.myavlive.com,REJECT",
-    "DOMAIN,go.myavlive.com,REJECT",
-    "DOMAIN-SUFFIX,app-ads-services.com,REJECT",
-    "DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT",
-    "DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT",
-    "DOMAIN-SUFFIX,pangolin-dsp-toutiao.com,REJECT",
-    "DOMAIN-SUFFIX,tanx.com,REJECT",
-    "DOMAIN-SUFFIX,adukwai.com,REJECT",
-    "DOMAIN-SUFFIX,anythinktech.com,REJECT",
-    "DOMAIN-SUFFIX,ads-pixiv.net,REJECT",
-    "DOMAIN-SUFFIX,ad-stir.com,REJECT",
-    "DOMAIN-SUFFIX,alphonso.tv,REJECT",
-    "DOMAIN-SUFFIX,admaster.cc,REJECT",
-    "DOMAIN-SUFFIX,appier.net,REJECT",
-    "DOMAIN-SUFFIX,crwdcntrl.net,REJECT",
-    "DOMAIN-SUFFIX,creativecdn.com,REJECT",
+EXPECTED_WEB_ENTRIES = {
+    ".amazon-adsystem.com",
+    ".adsrvr.org",
+    ".criteo.com",
+    ".outbrain.com",
+    ".pubmatic.com",
+    ".taboola.com",
+    ".tsyndicate.com",
+    ".uuidksinc.net",
+    ".mavrtracktor.com",
+    ".rallytrck.website",
+    ".snaptrckr.fun",
+    "cm.pxltag.com",
+    "creative.marzaent.com",
+    "go.marzaent.com",
+    "creative.mayzaent.com",
+    "go.mayzaent.com",
+    "creative.myavlive.com",
+    "go.myavlive.com",
+    ".app-ads-services.com",
+    ".pangolin-sdk-toutiao.com",
+    ".pangolin-sdk-toutiao1.com",
+    ".pangolin-dsp-toutiao.com",
+    ".tanx.com",
+    ".adukwai.com",
+    ".anythinktech.com",
+    ".ads-pixiv.net",
+    ".ad-stir.com",
+    ".alphonso.tv",
+    ".admaster.cc",
+    ".appier.net",
+    ".crwdcntrl.net",
+    ".creativecdn.com",
 }
 
 
-def module_rules(path: Path) -> list[str]:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    sections = {line.strip() for line in lines if line.startswith("[")}
-    forbidden = sorted(sections & FORBIDDEN_SECTIONS)
-    if forbidden:
-        raise SystemExit(f"{path}: forbidden section(s): {', '.join(forbidden)}")
-    if "[Rule]" not in sections:
-        raise SystemExit(f"{path}: missing [Rule]")
-
-    rules: list[str] = []
-    in_rule = False
-    for raw in lines:
+def domainset_entries(path: Path) -> list[str]:
+    entries: list[str] = []
+    for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
-        if line == "[Rule]":
-            in_rule = True
+        if not line or line.startswith("#"):
             continue
-        if in_rule and line.startswith("["):
-            break
-        if in_rule and line and not line.startswith("#"):
-            rules.append(line)
-    return rules
+        if line != raw:
+            raise SystemExit(f"{path}: leading or trailing whitespace: {raw!r}")
+        if not DOMAINSET_LINE_RE.fullmatch(line):
+            raise SystemExit(f"{path}: invalid DOMAIN-SET entry: {line!r}")
+        entries.append(line)
+    return entries
 
 
 def main() -> int:
-    canonical_text = CANONICAL.read_text(encoding="utf-8")
-    if LEGACY.exists():
-        raise SystemExit(f"retired legacy compatibility module must not exist: {LEGACY.relative_to(ROOT)}")
-    if not canonical_text.startswith("#!name=基础去广告模块\n"):
-        raise SystemExit("canonical module name must be 基础去广告模块")
+    for retired in RETIRED_MODULES:
+        if retired.exists():
+            raise SystemExit(f"retired module must not exist: {retired.relative_to(ROOT)}")
+    if not CANONICAL.is_file():
+        raise SystemExit(f"missing canonical adblock domainset: {CANONICAL.relative_to(ROOT)}")
 
-    canonical_rules = module_rules(CANONICAL)
-    if len(canonical_rules) < 115:
-        raise SystemExit(f"unexpectedly small rule set: {len(canonical_rules)}")
-    if len(canonical_rules) != len(set(canonical_rules)):
-        raise SystemExit("duplicate rules found")
+    entries = domainset_entries(CANONICAL)
+    if len(entries) < 120:
+        raise SystemExit(f"unexpectedly small domainset: {len(entries)}")
+    if len(entries) != len(set(entries)):
+        raise SystemExit("duplicate entries found in adblock.domainset")
 
     actual_fanqie_rules = set()
-    for rule in canonical_rules:
-        parts = [part.strip() for part in rule.split(",")]
-        if len(parts) != 3 or parts[0] not in {"DOMAIN", "DOMAIN-SUFFIX"}:
-            raise SystemExit(f"unsupported rule shape: {rule}")
-        if parts[2] != "REJECT":
-            raise SystemExit(f"module policy must be REJECT: {rule}")
-        if any(token in parts[1] for token in FORBIDDEN_TOKENS):
-            raise SystemExit(f"app-specific or high-risk domain in base module: {rule}")
-        if parts[1].endswith(".fqnovel.com"):
-            if parts[0] != "DOMAIN" or parts[1] not in EXPECTED_FANQIE_RULES:
-                raise SystemExit(f"unsafe Fanqie rule in base module: {rule}")
-            actual_fanqie_rules.add(parts[1])
+    for entry in entries:
+        bare = entry[1:] if entry.startswith(".") else entry
+        if any(token in bare for token in FORBIDDEN_TOKENS):
+            raise SystemExit(f"app-specific or high-risk domain in adblock.domainset: {entry}")
+        if bare.endswith(".fqnovel.com"):
+            if entry.startswith(".") or bare not in EXPECTED_FANQIE_RULES:
+                raise SystemExit(f"unsafe Fanqie entry in adblock.domainset: {entry}")
+            actual_fanqie_rules.add(bare)
 
     if actual_fanqie_rules != EXPECTED_FANQIE_RULES:
         missing = sorted(EXPECTED_FANQIE_RULES - actual_fanqie_rules)
         extra = sorted(actual_fanqie_rules - EXPECTED_FANQIE_RULES)
         raise SystemExit(f"Fanqie allowlist mismatch; missing={missing}, extra={extra}")
 
-    missing_web_rules = sorted(EXPECTED_WEB_RULES - set(canonical_rules))
-    if missing_web_rules:
-        raise SystemExit(f"required web advertising rules missing: {missing_web_rules}")
+    missing_web = sorted(EXPECTED_WEB_ENTRIES - set(entries))
+    if missing_web:
+        raise SystemExit(f"required web advertising entries missing: {missing_web}")
 
     readme = README.read_text(encoding="utf-8")
     if "RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/fanqie-novel-adblock.list" in readme:
         raise SystemExit("README still recommends the legacy advertising RULE-SET")
+    if "https://raw.githubusercontent.com/mulanshan/surge/main/rewrite/Surge/basic-adblock.sgmodule" in readme:
+        raise SystemExit("README still recommends retired basic-adblock.sgmodule")
 
     camscanner = CAMSCANNER.read_text(encoding="utf-8")
     if not camscanner.startswith("#!name=扫描全能王\n"):
@@ -172,12 +165,12 @@ def main() -> int:
 
     exporter = (ROOT / "rule/Surge/scripts/export-fanqie-candidates.sh").read_text(encoding="utf-8")
     removed_fanqie_module = "fanqie-novel-" + "self.sgmodule"
-    if "basic-adblock.sgmodule" not in exporter or removed_fanqie_module in exporter:
-        raise SystemExit("Fanqie candidate exporter must use only the Basic AdBlock module")
+    if "adblock.domainset" not in exporter or removed_fanqie_module in exporter:
+        raise SystemExit("Fanqie candidate exporter must use rule/Surge/adblock.domainset")
 
     print(
-        f"basic-adblock OK: {len(canonical_rules)} rules; "
-        "web advertising coverage present; no script, MITM, rewrite, or mixed business domains"
+        f"adblock.domainset OK: {len(entries)} entries; "
+        "web advertising coverage present; retired modules absent; no mixed business domains"
     )
     return 0
 

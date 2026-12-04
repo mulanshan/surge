@@ -59,7 +59,8 @@ def iter_rule_files():
 
 
 def iter_domainset_files():
-    yield from sorted(ROOT.glob("rule/Surge/generated/*.domainset"))
+    for pattern in ("rule/Surge/*.domainset", "rule/Surge/generated/*.domainset"):
+        yield from sorted(ROOT.glob(pattern))
 
 
 def payload_lines(path: Path):

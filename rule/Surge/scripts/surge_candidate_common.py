@@ -116,6 +116,12 @@ def load_existing_rules(paths: list[Path]) -> list[tuple[str, str]]:
             stripped = line.strip()
             if not stripped or stripped.startswith(("#", "[")) or "=" in stripped:
                 continue
+            if path.suffix == ".domainset":
+                if stripped.startswith("."):
+                    rules.append(("DOMAIN-SUFFIX", stripped[1:].lower()))
+                else:
+                    rules.append(("DOMAIN", stripped.lower()))
+                continue
             parts = [part.strip() for part in stripped.split(",")]
             if len(parts) >= 2 and parts[0] in {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"}:
                 rules.append((parts[0], parts[1].lower()))
