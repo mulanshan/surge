@@ -397,7 +397,7 @@ AI 规则按三层保存：
 
 - `rule/Surge/generated/openai.list`：OpenAI / ChatGPT / GPT 专用，单独保留，方便以后按日志独立调整。
 - `rule/Surge/generated/claude.list`：Claude / Anthropic 的可复现基线，从完整 commit 和 SHA-256 生成，与网站、API 和附件补充域名统一使用 `us`。
-- `rule/Surge/ai.list`：其他 AI 服务的自维护入口，包含 Muse/Meta AI、Claude 补充域名、Gemini/NotebookLM、Microsoft/GitHub Copilot、Cursor、Windsurf、推理服务、生成式媒体和常见国内 AI 服务；统一使用明确的 `us` 策略。
+- `rule/Surge/ai.list`：其他 AI 服务的自维护入口，包含 Claude 补充域名、Gemini/NotebookLM、Microsoft/GitHub Copilot、Cursor、Windsurf、Grok/xAI、Hugging Face、推理服务、生成式媒体和常见海外 AI 服务；统一使用明确的 `us` 策略。Muse / Meta AI 自 2026-12-10 起移入 `social.list`，与同一 Meta 账号的其他服务共用社交出口。
 
 建议将 AI 服务的具体域名规则放在 Google、Microsoft、China、global 等大规则前面，避免被宽泛分类分配到其他出口。
 补充列表与 OpenAI、Claude 基线统一使用 `us`，保留各自的维护来源。
@@ -406,13 +406,26 @@ AI 规则按三层保存：
 
 ### 海外社交平台
 
-文件：[rule/Surge/social.list](rule/Surge/social.list)
+文件：[rule/Surge/social.list](rule/Surge/social.list)、[rule/Surge/tiktok.list](rule/Surge/tiktok.list)
 
 ```ini
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/social.list,us,extended-matching,no-resolve
+# TikTok 香港不可用且为大流量视频，单独走 us（主配置为 视频 组）
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tiktok.list,us,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/social.list,HK,extended-matching,no-resolve
 ```
 
-覆盖 Meta 家族（`meta.com`、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（统一走 `us`，不含 `DOMAIN-KEYWORD` 子串扫描，避免误伤国内或第三方混合域名）。其中 X / Instagram 全部域名在全屋终端与 mulanshan 服务器容器（统一接入 ATV Surge `192.168.50.107:6152`）共用同一台 `us`（`dmit-us`）出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致。Meta 账号统一认证入口（`auth.meta.com`、`accountscenter.meta.com`）同时保留在上方 `ai.list` 中，确保 Meta AI 登录链路不断裂。
+`social.list` 覆盖 Meta 家族（`meta.com`（含 `auth.meta.com` / `accountscenter.meta.com`）、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus、Muse / Meta AI）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（不含 `DOMAIN-KEYWORD` 子串扫描）。自 2026-12-10 起主配置 `社交` 组默认走 `HK`（中转链路延迟约 44 ms，对比 `us` 约 168 ms）。全屋终端与 mulanshan 服务器容器（统一接入 ATV Surge `192.168.50.107:6152`）共用同一 `社交` 出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致；同一 Meta 账号的社交、Meta AI 与账号中心也因此始终共用一个出口。Grok / xAI 在香港受限，继续留在 `ai.list`。
+
+### 大文件下载与测速
+
+文件：[rule/Surge/download.list](rule/Surge/download.list)
+
+```ini
+# 放在 google / global 之前
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/download.list,自动,extended-matching,no-resolve
+```
+
+`HK` 出口依赖两台阿里云 CDT 中转（每台每月 200 GB，按公网出方向计费）。GitHub Releases / raw / codeload / LFS 等内容 CDN、Google `gvt1.com` / `gvt2.com` 二进制分发以及 Speedtest / Cloudflare 测速原本会落入 `global` → `Proxy (HK)`，此列表把它们交给 `自动`（`us` 优先）。GitHub 网页与 API 保持走 HK 以换取低延迟；Hugging Face 已由 `ai.list` 走 `us`，不重复收录。
 
 ### 海外网页视频
 

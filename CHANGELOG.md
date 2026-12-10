@@ -3,6 +3,15 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-10
+
+Re-tiered exits by quota after a three-device (Mac `6.13.0 (13010)`, iPhone `6.0.1 (4037)`, Apple TV `6.0.1 (4039)`) runtime, node-quality and traffic audit. Quota baseline from Beszel: the two Aliyun CDT relays behind `HK` have 200 GB/month each (15.9 GB used after 10 days), `dmit-hk` and `dmit-us` 1 TB each (`dmit-us` 240 GB used), GCP nodes 200 GB each. Measured on Mac: `HK` RTT 44 ms / 331 Mbps, `us` 168 ms / 239 Mbps, `video` (`us` → `dmit-hk`, bypasses the Aliyun relays) 327 ms / 236 Mbps.
+
+- `social.list` now feeds the HK-default `社交` group (template policy `HK`), and also carries Muse / Meta AI (`muse.ai`, `meta.ai`, `metaaivm.com`, `metaaiusercontent.com`). These and the `auth.meta.com` / `accountscenter.meta.com` pins were removed from `ai.list`, so one Meta account always leaves through a single exit (`meta.com` in `social.list` already covers the account endpoints). Grok / xAI stay in `ai.list` because HK is not a supported region.
+- Added `tiktok.list` (moved verbatim out of `social.list`, template policy `us`, main profile `视频`). A `dmit-hk` exit is redirected to `tiktok.com/about`.
+- Added `download.list` (`自动`, `us` first) for GitHub release / raw / codeload / LFS CDNs, `gvt1.com` / `gvt2.com` and Speedtest / Cloudflare speed tests, which previously fell through to `global` → `Proxy (HK)` and could drain the metered relay quota. Hugging Face is not duplicated because `ai.list` already routes it to `us`.
+- `rule-section-managed.conf`, `README.md` and `scripts/test_ai_routing.py` were updated for the new HK social exit, the TikTok split and the download list. The `managed-rules.yaml` `streaming` description still says TikTok is routed by `social.list`; it is left unchanged here to avoid regenerating the pinned `streaming.*` outputs and will be refreshed with the next managed-rule regeneration.
+
 ## 2026-12-04
 
 Surge Mac 6.13.0 (13000, Core `6013000`, protocol `46`) upgrade audit across Mac, iPhone / iPad `6.0.1 (4037)` and Apple TV `6.0.1 (4039)` (Core `6012000`):

@@ -1,0 +1,33 @@
+# Large downloads / speed tests routed to the 自动 group (us first, HK fallback; aligned with DMIT-Common.dconf)
+#
+# Why: the HK exit rides on two Aliyun CDT relays (200 GB/month each, billed on
+# outbound traffic). These hosts otherwise fall through to global.domainset ->
+# Proxy (HK), where one model pull, release download or speed test can burn a
+# large share of the relay quota. dmit-us (1 TB) carries them instead.
+# Interactive pages stay on HK: github.com, api.github.com, avatars / gist hosts
+# are intentionally NOT listed here.
+# Must be placed before google.domainset and global.domainset in the profile.
+
+# GitHub release / archive / LFS / raw content CDNs
+DOMAIN,objects.githubusercontent.com
+DOMAIN,objects-origin.githubusercontent.com
+DOMAIN,release-assets.githubusercontent.com
+DOMAIN,github-releases.githubusercontent.com
+DOMAIN,github-cloud.githubusercontent.com
+DOMAIN,media.githubusercontent.com
+DOMAIN,raw.githubusercontent.com
+DOMAIN,codeload.github.com
+
+# Hugging Face is intentionally not listed: ai.list already routes huggingface.co /
+# hf.co (models, LFS and Xet CDNs) to the AI group (us).
+
+# Google client binaries / Chrome component updates (only partially in google.domainset)
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+
+# Speed tests (test the unmetered exit, never the metered relay)
+DOMAIN-SUFFIX,speedtest.net
+DOMAIN-SUFFIX,speedtestcustom.com
+DOMAIN-SUFFIX,ookla.com
+DOMAIN-SUFFIX,ooklaserver.net
+DOMAIN,speed.cloudflare.com

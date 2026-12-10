@@ -1,7 +1,10 @@
-# Overseas Social Platforms routed to us (aligned with DMIT-Common.dconf)
-# Exact DOMAIN/DOMAIN-SUFFIX rules, plus TikTok's Akamai '-tiktokcdn-com' marker and TikTok* UA
+# Overseas Social Platforms routed to the 社交 group (default HK; aligned with DMIT-Common.dconf)
+# Exact DOMAIN / DOMAIN-SUFFIX rules only (no DOMAIN-KEYWORD substring scans).
+# TikTok is NOT here: it is unavailable in Hong Kong, see tiktok.list (视频 / us).
+# Grok / xAI stay in ai.list (HK is not a supported region).
 
 # Meta / Facebook / Instagram / Threads / WhatsApp / Oculus
+# meta.com also covers the Meta account endpoints auth.meta.com and accountscenter.meta.com.
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,facebook.com
@@ -24,6 +27,12 @@ DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
+
+# Muse / Meta AI (moved from ai.list on 2026-12-10; same Meta account as above)
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
 
 # X / Twitter
 DOMAIN-SUFFIX,x.com
@@ -53,22 +62,3 @@ DOMAIN-SUFFIX,discordapp.com
 DOMAIN-SUFFIX,discordapp.net
 DOMAIN-SUFFIX,discord.media
 DOMAIN-SUFFIX,discordcdn.com
-
-# TikTok (international; not available in mainland China or Hong Kong, so it follows the social group instead of the HK-default streaming group)
-DOMAIN-SUFFIX,tiktok.com
-DOMAIN-SUFFIX,tiktok.us
-DOMAIN-SUFFIX,tiktokv.com
-DOMAIN-SUFFIX,tiktokv.us
-DOMAIN-SUFFIX,tiktokw.com
-DOMAIN-SUFFIX,tiktokcdn.com
-DOMAIN-SUFFIX,tiktokcdn-us.com
-DOMAIN-SUFFIX,tiktokcdn-eu.com
-DOMAIN-SUFFIX,byteoversea.com
-DOMAIN-SUFFIX,ibytedtos.com
-DOMAIN-SUFFIX,muscdn.com
-DOMAIN-SUFFIX,musical.ly
-DOMAIN-SUFFIX,tik-tokapi.com
-DOMAIN-SUFFIX,isnssdk.com
-DOMAIN-SUFFIX,ipstatp.com
-DOMAIN-KEYWORD,-tiktokcdn-com
-USER-AGENT,TikTok*
