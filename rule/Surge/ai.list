@@ -45,13 +45,10 @@ DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 
-# Muse / Meta AI / Manus (do not route all Facebook / Instagram domains)
-DOMAIN-SUFFIX,muse.ai
-DOMAIN-SUFFIX,meta.ai
-DOMAIN-SUFFIX,metaaivm.com
-DOMAIN-SUFFIX,metaaiusercontent.com
-DOMAIN,auth.meta.com
-DOMAIN,accountscenter.meta.com
+# Manus
+# Muse / Meta AI and the Meta account endpoints (auth / accountscenter) moved to
+# social.list on 2026-12-10 so one Meta account always leaves through a single
+# 社交 exit instead of being split between the AI and social exits.
 DOMAIN-SUFFIX,manus.im
 DOMAIN-SUFFIX,manuscdn.com
 

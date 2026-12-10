@@ -1,0 +1,24 @@
+# TikTok (international) routed to the 视频 group (default us; aligned with DMIT-Common.dconf)
+# Split out of social.list on 2026-12-10: TikTok is not available in mainland China
+# or Hong Kong (a dmit-hk exit is redirected to tiktok.com/about), so it must not
+# follow the HK-default 社交 group. It is high-volume video, so it uses the
+# unmetered us exit together with YouTube and web video.
+# Exact DOMAIN-SUFFIX rules, plus TikTok's Akamai '-tiktokcdn-com' marker and TikTok* UA.
+
+DOMAIN-SUFFIX,tiktok.com
+DOMAIN-SUFFIX,tiktok.us
+DOMAIN-SUFFIX,tiktokv.com
+DOMAIN-SUFFIX,tiktokv.us
+DOMAIN-SUFFIX,tiktokw.com
+DOMAIN-SUFFIX,tiktokcdn.com
+DOMAIN-SUFFIX,tiktokcdn-us.com
+DOMAIN-SUFFIX,tiktokcdn-eu.com
+DOMAIN-SUFFIX,byteoversea.com
+DOMAIN-SUFFIX,ibytedtos.com
+DOMAIN-SUFFIX,muscdn.com
+DOMAIN-SUFFIX,musical.ly
+DOMAIN-SUFFIX,tik-tokapi.com
+DOMAIN-SUFFIX,isnssdk.com
+DOMAIN-SUFFIX,ipstatp.com
+DOMAIN-KEYWORD,-tiktokcdn-com
+USER-AGENT,TikTok*
