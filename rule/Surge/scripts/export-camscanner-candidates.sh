@@ -244,6 +244,7 @@ PY
 fi
 
 python3 - "$ROOT_DIR" "$RAW_JSON" "$SUMMARY_TSV" "$CANDIDATE_LIST" "$REPORT_MD" "$SOURCE_LABEL" <<'PY'
+import os
 import re
 import sys
 from collections import Counter
@@ -270,7 +271,12 @@ summary_path = Path(sys.argv[3])
 candidate_path = Path(sys.argv[4])
 report_path = Path(sys.argv[5])
 source_label = sys.argv[6]
-module_path = root / "rewrite" / "Surge" / "camscanner-self.sgmodule"
+module_path = Path(
+    os.environ.get(
+        "SURGE_CAMSCANNER_MODULE",
+        str(root.parent / "surge-modules" / "modules" / "camscanner-self.sgmodule"),
+    )
+)
 
 TOPIC_RE = re.compile(
     r"camscanner|intsig|scan[-_.]?cam|camscannerapp|cs[-_.]?(ad|api|stat)|app[-_.]?static[.]camscanner|"
@@ -292,7 +298,7 @@ SENSITIVE_RE = re.compile(
 )
 
 rows = load_requests(raw_path)
-existing_rules = load_existing_rules([module_path])
+existing_rules = load_existing_rules([root / "rule" / "Surge" / "adblock.domainset", module_path])
 by_host = {}
 times = []
 
@@ -410,7 +416,7 @@ with summary_path.open("w", encoding="utf-8") as f:
 
 candidates = [item["host"] for item in items if item["class"] == "candidate-reject"]
 with candidate_path.open("w", encoding="utf-8") as f:
-    f.write("# Review before merging into rewrite/Surge/camscanner-self.sgmodule\n")
+    f.write("# Review before merging into private camscanner-self.sgmodule\n")
     f.write("# Generated from: " + source_label + "\n")
     for host in candidates:
         f.write(f"DOMAIN,{host},REJECT\n")

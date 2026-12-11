@@ -1,7 +1,12 @@
 # 基础去广告域名集（Surge DOMAIN-SET）
 # 常见网页广告、移动广告联盟、弹窗跳转网络、智能电视 ACR 遥测与真机日志确认的精确应用规则。
 # 用法：DOMAIN-SET,https://mulanshan.github.io/surge/rule/Surge/adblock.domainset,REJECT,extended-matching,"update-interval=86400"
-# 更新日期：2026-12-04
+# 更新日期：2026-12-10
+# Apple 第一方广告归因与 iAd 广告 SDK（不影响 App Store / Apple Music / iCloud / TestFlight）。
+api-adservices.apple.com
+iadsdk.apple.com
+.qwapi.com
+
 # Google / AdMob 广告网络。来自 iPhone 请求日志与 Mac 月度流量统计。
 .doubleclick.net
 .doubleclick-cn.net
