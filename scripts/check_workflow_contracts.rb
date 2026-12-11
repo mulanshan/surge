@@ -10,7 +10,6 @@ class ContractError < StandardError; end
 
 CHECKOUT_ACTION = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 SETUP_PYTHON_ACTION = "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
-SETUP_NODE_ACTION = "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
 
 def require_contract(condition, message)
   raise ContractError, message unless condition
@@ -219,13 +218,9 @@ def check_ci_workflow(directory)
     [
       "Check out repository",
       "Set up Python",
-      "Set up Node.js",
-      "Check JavaScript syntax",
-      "Run JavaScript tests",
       "Check Python syntax and tests",
       "Check shell syntax",
-      "Validate release manifest transitions",
-      "Validate modules and repository invariants",
+      "Validate rules and repository invariants",
       "Check generated rules are reviewed and current"
     ]
   )
@@ -252,46 +247,15 @@ def check_ci_workflow(directory)
     SETUP_PYTHON_ACTION,
     { "python-version" => "3.12" }
   )
-  require_exact_action_step(
-    step(validate, name, "Set up Node.js"),
-    name,
-    "Set up Node.js",
-    SETUP_NODE_ACTION,
-    { "node-version" => "22" }
-  )
-  %w[Check\ JavaScript\ syntax Run\ JavaScript\ tests Check\ Python\ syntax\ and\ tests Check\ shell\ syntax].each do |step_name|
+  %w[Check\ Python\ syntax\ and\ tests Check\ shell\ syntax].each do |step_name|
     run_step = step(validate, name, step_name)
     require_exact_step_keys(run_step, name, step_name, %w[name run shell])
     require_contract(run_step["shell"] == "bash", "#{name} step #{step_name} shell changed")
   end
-  transition = step(validate, name, "Validate release manifest transitions")
-  require_exact_step_keys(transition, name, "Validate release manifest transitions", %w[env if name run shell])
-  require_contract(
-    transition["shell"] == "bash",
-    "#{name} transition step shell changed"
-  )
-  require_contract(
-    transition["if"] == "github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'",
-    "#{name} transition step event condition changed"
-  )
-  env = transition["env"]
-  require_contract(
-    env == {
-      "BASE_REVISION" => "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event_name == 'push' && github.event.before || inputs.base_revision }}"
-    },
-    "#{name} transition step must use the event base revision"
-  )
-  require_contract(
-    executable_lines(transition["run"].to_s) == [
-      "set -euo pipefail",
-      'python3 scripts/verify-surge-release.py --check-transitions "$BASE_REVISION"'
-    ],
-    "#{name} transition step commands changed"
-  )
   require_exact_step_keys(
-    step(validate, name, "Validate modules and repository invariants"),
+    step(validate, name, "Validate rules and repository invariants"),
     name,
-    "Validate modules and repository invariants",
+    "Validate rules and repository invariants",
     %w[name run]
   )
   generated_step = step(validate, name, "Check generated rules are reviewed and current")
@@ -308,152 +272,11 @@ def check_ci_workflow(directory)
   check_bash_blocks(validate, name)
 end
 
-def check_release_workflow(directory)
-  name = "release-integrity.yml"
-  workflow = load_workflow(directory, name)
-  require_exact_mapping_keys(
-    workflow,
-    %w[concurrency jobs name on permissions],
-    "#{name} top-level keys changed"
-  )
-  require_contract(workflow["name"] == "Release integrity", "#{name} workflow name changed")
-  trigger = events(workflow, name)
-  required_events = %w[create push release schedule workflow_dispatch]
+def check_no_release_workflow(directory)
   require_contract(
-    trigger.keys.sort == required_events.sort,
-    "#{name} must run only for create, push, release, schedule, and workflow_dispatch"
+    !(directory / "release-integrity.yml").exist?,
+    "release-integrity.yml must not exist in rules-only public repository"
   )
-  require_contract(trigger.dig("push", "tags")&.include?("*-self-v*"), "#{name} must check self tags")
-  schedule = trigger["schedule"]
-  require_contract(
-    schedule.is_a?(Array) && schedule.any? do |entry|
-      entry.is_a?(Hash) && entry["cron"].is_a?(String) && !entry["cron"].strip.empty?
-    end,
-    "#{name} must define a non-empty scheduled audit cron"
-  )
-  release_types = trigger.dig("release", "types")
-  required_types = %w[created published prereleased released edited unpublished deleted]
-  require_contract(
-    release_types == required_types,
-    "#{name} must use the exact release lifecycle event set"
-  )
-
-  verify = job(workflow, name, "verify")
-  require_exact_mapping_keys(
-    verify,
-    %w[if runs-on steps timeout-minutes],
-    "#{name} verify job keys changed"
-  )
-  require_contract(verify["runs-on"] == "ubuntu-latest", "#{name} verify runner changed")
-  require_contract(verify["timeout-minutes"] == 10, "#{name} verify timeout changed")
-  require_exact_steps(
-    verify,
-    name,
-    [
-      "Check out repository",
-      "Set up Python",
-      "Verify tag payload",
-      "Verify published Release",
-      "Audit all remote releases"
-    ]
-  )
-  require_contract(
-    workflow["concurrency"] == {
-      "group" => "surge-release-integrity-${{ github.ref }}",
-      "cancel-in-progress" => false
-    },
-    "#{name} concurrency changed"
-  )
-  require_contract(
-    !verify.key?("permissions"),
-    "#{name} verify job must not override top-level read-only permissions"
-  )
-  require_contract(workflow["permissions"] == { "contents" => "read" }, "#{name} permissions changed")
-  require_contract(
-    verify["if"] == "github.event_name != 'create' || (github.event.ref_type == 'tag' && contains(github.event.ref, '-self-v'))",
-    "#{name} verify job must filter create events to self tags"
-  )
-  checkout = step(verify, name, "Check out repository")
-  require_contract(
-    checkout.dig("with", "ref") == "${{ github.event.repository.default_branch }}",
-    "#{name} checkout must use the default branch"
-  )
-  require_exact_action_step(
-    checkout,
-    name,
-    "Check out repository",
-    CHECKOUT_ACTION,
-    {
-      "ref" => "${{ github.event.repository.default_branch }}",
-      "fetch-depth" => 0
-    }
-  )
-  require_exact_action_step(
-    step(verify, name, "Set up Python"),
-    name,
-    "Set up Python",
-    SETUP_PYTHON_ACTION,
-    { "python-version" => "3.12" }
-  )
-
-  tag_step = step(verify, name, "Verify tag payload")
-  require_exact_step_keys(tag_step, name, "Verify tag payload", %w[env if name run])
-  require_exact_step_env(
-    tag_step,
-    name,
-    "Verify tag payload",
-    { "RELEASE_TAG" => "${{ github.event_name == 'create' && github.event.ref || github.ref_name }}" }
-  )
-  require_contract(
-    tag_step["if"] == "github.event_name == 'push' || github.event_name == 'create'",
-    "#{name} tag verification step condition changed"
-  )
-  require_only_run_line(
-    tag_step,
-    name,
-    "Verify tag payload",
-    'python3 scripts/verify-surge-release.py --tag "$RELEASE_TAG"'
-  )
-  release_step = step(verify, name, "Verify published Release")
-  require_exact_step_keys(release_step, name, "Verify published Release", %w[env if name run])
-  require_exact_step_env(
-    release_step,
-    name,
-    "Verify published Release",
-    {
-      "GITHUB_TOKEN" => "${{ github.token }}",
-      "RELEASE_TAG" => "${{ github.event.release.tag_name }}",
-    }
-  )
-  require_contract(
-    release_step["if"] == "github.event_name == 'release' && contains(github.event.release.tag_name, '-self-v')",
-    "#{name} Release verification step condition changed"
-  )
-  require_only_run_line(
-    release_step,
-    name,
-    "Verify published Release",
-    'python3 scripts/verify-surge-release.py --tag "$RELEASE_TAG" --github-release'
-  )
-  audit_step = step(verify, name, "Audit all remote releases")
-  require_exact_step_keys(audit_step, name, "Audit all remote releases", %w[env if name run])
-  require_exact_step_env(
-    audit_step,
-    name,
-    "Audit all remote releases",
-    { "GITHUB_TOKEN" => "${{ github.token }}" }
-  )
-  require_contract(
-    audit_step["if"] == "github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'",
-    "#{name} remote audit step condition changed"
-  )
-  require_only_run_line(
-    audit_step,
-    name,
-    "Audit all remote releases",
-    "python3 scripts/verify-surge-release.py --check-remote"
-  )
-  check_bash_blocks(verify, name)
 end
 
 def check_pinned_upstream_drift_workflow(directory)
@@ -845,7 +668,7 @@ begin
   workflow_dir = Pathname.new(ARGV.fetch(0, ".github/workflows")).expand_path
   check_ci_workflow(workflow_dir)
   check_pinned_upstream_drift_workflow(workflow_dir)
-  check_release_workflow(workflow_dir)
+  check_no_release_workflow(workflow_dir)
   check_rules_workflow(workflow_dir)
   puts "workflow YAML contracts OK"
 rescue ContractError, KeyError => e

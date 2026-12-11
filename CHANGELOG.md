@@ -5,6 +5,11 @@ Release and rollout records for this repository. Runtime audit documents under
 
 ## 2026-12-10
 
+Decoupled all Surge modules and response scripts into a dedicated private repository (fronted by Cloudflare Pages Edge Dual-Lock token + Surge client authentication), turning `mulanshan/surge` into a pure rules-only public repository while expanding `rule/Surge/adblock.domainset` to 166 entries:
+
+- Removed `rewrite/`, `releases/`, `.github/workflows/release-integrity.yml`, `scripts/verify-surge-release.py`, `scripts/test_release_invariants.py`, and module-specific research/status docs from the public repository, and added permanent CI guards in `.github/scripts/check_repository.py` and `scripts/check-basic-adblock.py` rejecting any public `.sgmodule` or `.response.js` files.
+- Expanded `rule/Surge/adblock.domainset` from 163 to 166 entries with Apple ad-attribution and iAd hosts (`api-adservices.apple.com`, `iadsdk.apple.com`, `.qwapi.com`) while keeping every `rule/Surge/` URL backward-compatible across Mac, iOS, Apple TV (`192.168.50.107`), and `mulanshan` (`192.168.50.104`).
+
 Re-tiered exits by quota after a three-device (Mac `6.13.0 (13010)`, iPhone `6.0.1 (4037)`, Apple TV `6.0.1 (4039)`) runtime, node-quality and traffic audit. Quota baseline from Beszel: the two Aliyun CDT relays behind `HK` have 200 GB/month each (15.9 GB used after 10 days), `dmit-hk` and `dmit-us` 1 TB each (`dmit-us` 240 GB used), GCP nodes 200 GB each. Measured on Mac: `HK` RTT 44 ms / 331 Mbps, `us` 168 ms / 239 Mbps, `video` (`us` → `dmit-hk`, bypasses the Aliyun relays) 327 ms / 236 Mbps.
 
 - `social.list` now feeds the HK-default `社交` group (template policy `HK`), and also carries Muse / Meta AI (`muse.ai`, `meta.ai`, `metaaivm.com`, `metaaiusercontent.com`). These and the `auth.meta.com` / `accountscenter.meta.com` pins were removed from `ai.list`, so one Meta account always leaves through a single exit (`meta.com` in `social.list` already covers the account endpoints). Grok / xAI stay in `ai.list` because HK is not a supported region.

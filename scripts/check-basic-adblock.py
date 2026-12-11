@@ -14,7 +14,6 @@ RETIRED_MODULES = (
     ROOT / "rewrite/Surge/basic-adblock.sgmodule",
 )
 README = ROOT / "README.md"
-CAMSCANNER = ROOT / "rewrite/Surge/camscanner-self.sgmodule"
 
 DOMAINSET_LINE_RE = re.compile(r"^\.?[A-Za-z0-9][A-Za-z0-9._-]*$")
 FORBIDDEN_TOKENS = {
@@ -59,6 +58,9 @@ EXPECTED_FANQIE_RULES = {
     "mon3-misc.fqnovel.com",
 }
 EXPECTED_WEB_ENTRIES = {
+    "api-adservices.apple.com",
+    "iadsdk.apple.com",
+    ".qwapi.com",
     ".amazon-adsystem.com",
     ".adsrvr.org",
     ".criteo.com",
@@ -153,23 +155,8 @@ def main() -> int:
     if "https://raw.githubusercontent.com/mulanshan/surge/main/rewrite/Surge/basic-adblock.sgmodule" in readme:
         raise SystemExit("README still recommends retired basic-adblock.sgmodule")
 
-    camscanner = CAMSCANNER.read_text(encoding="utf-8")
-    if not camscanner.startswith("#!name=扫描全能王\n"):
-        raise SystemExit("current CamScanner module must use the canonical display name")
-    migrated_tokens = {
-        "doubleclick.net",
-        "googleadservices.com",
-        "googlesyndication.com",
-        "a.gdt.qq.com",
-        "sdk.e.qq.com",
-        "apmplus.volces.com",
-        "appsflyer.com",
-        "app-measurement.com",
-        "adjust.com",
-    }
-    leftovers = sorted(token for token in migrated_tokens if token in camscanner)
-    if leftovers:
-        raise SystemExit(f"generic third-party rules remain in CamScanner module: {', '.join(leftovers)}")
+    if (ROOT / "rewrite").exists():
+        raise SystemExit("public rules repository must not contain rewrite/ modules")
 
     exporter = (ROOT / "rule/Surge/scripts/export-fanqie-candidates.sh").read_text(encoding="utf-8")
     removed_fanqie_module = "fanqie-novel-" + "self.sgmodule"
