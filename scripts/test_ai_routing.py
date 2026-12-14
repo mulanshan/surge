@@ -58,6 +58,7 @@ class AIRoutingTests(unittest.TestCase):
             "copilot.microsoft.com", "api.githubcopilot.com", "copilot-proxy.githubusercontent.com",
             "gemini.google.com", "generativelanguage.googleapis.com", "notebooklm-pa.googleapis.com",
             "cloudaicompanion.googleapis.com", "jetski-webchannel.googleapis.com",
+            "flow-content.google", "g.ai", "turns.goog", "x.usercontent.goog",
             "cursor.com", "api.openrouter.ai", "api.groq.com",
             "manus.im", "midjourney.com", "api.elevenlabs.io", "chat.qwen.ai",
             "kimi.ai", "www.coze.com", "z.ai", "minimax.io", "chat.com", "claude.site",

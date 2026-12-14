@@ -89,10 +89,14 @@ DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,flow-content.google
 DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN-SUFFIX,g.ai
+DOMAIN-SUFFIX,turns.goog
+DOMAIN-SUFFIX,usercontent.goog
 
 # Microsoft / GitHub Copilot: scoped endpoints, not whole vendor domains
 DOMAIN-SUFFIX,copilot.com
