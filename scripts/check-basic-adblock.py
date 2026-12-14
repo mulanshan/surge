@@ -59,7 +59,8 @@ EXPECTED_FANQIE_RULES = {
 }
 EXPECTED_WEB_ENTRIES = {
     "api-adservices.apple.com",
-    "iadsdk.apple.com",
+    ".iadsdk.apple.com",
+    ".googleadservices-cn.com",
     ".qwapi.com",
     ".amazon-adsystem.com",
     ".adsrvr.org",
