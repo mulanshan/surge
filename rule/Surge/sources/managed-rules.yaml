@@ -268,9 +268,9 @@ sets:
 
   - id: bahamut
     name: Bahamut
-    description: Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台北, excluding unrelated upstream CA / Google / ISP domains.
+    description: Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台区, excluding unrelated upstream CA / Google / ISP domains.
     output: bahamut.list
-    suggested_policy: 台北
+    suggested_policy: 台区
     suggested_options:
       - extended-matching
     exclude_rules:
@@ -417,12 +417,8 @@ sets:
       - extended-matching
     include_rules:
       - DOMAIN,hamivideo.hinet.net
-      - DOMAIN,ott.hinet.net
-      - DOMAIN,hichannel.hinet.net
-      - DOMAIN,hamifans.emome.net
       - DOMAIN-SUFFIX,ofiii.com
       - DOMAIN-SUFFIX,ptsplus.tv
-      - DOMAIN-SUFFIX,skyking.com.tw
       - USER-AGENT,TaiwanGood*
     exclude_rules:
       - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
@@ -456,8 +452,6 @@ sets:
       - DOMAIN,fod.fujitv.co.jp
       - DOMAIN,lemino.docomo.ne.jp
       - DOMAIN,animestore.docomo.ne.jp
-      - DOMAIN,d-anime.docomo.ne.jp
-      - DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net
       - DOMAIN-SUFFIX,wowow.co.jp
       - DOMAIN-SUFFIX,radiko.jp
       - USER-AGENT,TVer-Release*
