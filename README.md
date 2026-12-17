@@ -176,7 +176,7 @@ Resolve 版。当前主配置没有引用完整 Amazon 规则，只保留更细�
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douban.list,DIRECT,extended-matching,no-resolve
 ```
 
-覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下全终端与 mulanshan 服务器容器（经 ATV Surge 统一网关）及 Emby 神医助手统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，仅需将此处切回台湾 `台北` 出口即可全局生效。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
+覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下全终端与 mulanshan 服务器容器（经 ATV Surge 统一网关）及 Emby 神医助手统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，仅需将此处切回 `台区` 出口即可全局生效。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
 
 ### TMDb
 

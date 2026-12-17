@@ -12,13 +12,9 @@
 #   license: AGPL-3.0-only (https://ruleset.skk.moe/LICENSE)
 #   rules: 25
 # Curated rules moved from overlapping generated sets:
-# - DOMAIN,hamifans.emome.net
 # - DOMAIN,hamivideo.hinet.net
-# - DOMAIN,hichannel.hinet.net
-# - DOMAIN,ott.hinet.net
 # - DOMAIN-SUFFIX,ofiii.com
 # - DOMAIN-SUFFIX,ptsplus.tv
-# - DOMAIN-SUFFIX,skyking.com.tw
 # - USER-AGENT,TaiwanGood*
 # Excluded overlapping rules:
 # - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
@@ -33,7 +29,7 @@
 # - DOMAIN-SUFFIX,hbogoasia.ph
 # - DOMAIN-SUFFIX,hbogoasia.sg
 # - DOMAIN-SUFFIX,hbogoasia.tw
-# Total unique rules: 33
+# Total unique rules: 29
 
 DOMAIN,4gtvfreepcvod-cds.cdn.hinet.net
 DOMAIN,ana.video.friday.tw
@@ -41,12 +37,9 @@ DOMAIN,cdi.ofiii.com
 DOMAIN,d3c7rimkq79yfu.cloudfront.net
 DOMAIN,gamer-cds.cdn.hinet.net
 DOMAIN,gamer2-cds.cdn.hinet.net
-DOMAIN,hamifans.emome.net
 DOMAIN,hamivideo.hinet.net
-DOMAIN,hichannel.hinet.net
 DOMAIN,litvfreemobile-hichannel.cdn.hinet.net
 DOMAIN,ntdfreepc-tgc.cdn.hinet.net
-DOMAIN,ott.hinet.net
 DOMAIN,video.friday.tw
 DOMAIN,www.litv.tv
 DOMAIN-SUFFIX,4gtv.tv
@@ -61,7 +54,6 @@ DOMAIN-SUFFIX,linetv.tw
 DOMAIN-SUFFIX,mangafox.me
 DOMAIN-SUFFIX,ofiii.com
 DOMAIN-SUFFIX,ptsplus.tv
-DOMAIN-SUFFIX,skyking.com.tw
 DOMAIN-SUFFIX,viblast.com
 USER-AGENT,Anime*
 USER-AGENT,KKTV*

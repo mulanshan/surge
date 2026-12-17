@@ -13,18 +13,14 @@
 #   rules: 27
 # Curated rules moved from overlapping generated sets:
 # - DOMAIN,animestore.docomo.ne.jp
-# - DOMAIN,d-anime.docomo.ne.jp
-# - DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net
 # - DOMAIN,fod.fujitv.co.jp
 # - DOMAIN,lemino.docomo.ne.jp
 # - DOMAIN-SUFFIX,radiko.jp
 # - DOMAIN-SUFFIX,wowow.co.jp
 # - USER-AGENT,TVer-Release*
-# Total unique rules: 35
+# Total unique rules: 33
 
 DOMAIN,animestore.docomo.ne.jp
-DOMAIN,d-anime.docomo.ne.jp
-DOMAIN,dca-ll-livedazn-dznlivejp.s.llnwi.net
 DOMAIN,ds-linear-abematv.akamaized.net
 DOMAIN,fod.fujitv.co.jp
 DOMAIN,lemino.docomo.ne.jp

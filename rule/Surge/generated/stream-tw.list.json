@@ -8,13 +8,9 @@
     "extended-matching"
   ],
   "included_rules": [
-    "DOMAIN,hamifans.emome.net",
     "DOMAIN,hamivideo.hinet.net",
-    "DOMAIN,hichannel.hinet.net",
-    "DOMAIN,ott.hinet.net",
     "DOMAIN-SUFFIX,ofiii.com",
     "DOMAIN-SUFFIX,ptsplus.tv",
-    "DOMAIN-SUFFIX,skyking.com.tw",
     "USER-AGENT,TaiwanGood*"
   ],
   "excluded_rules": [
@@ -31,7 +27,7 @@
     "DOMAIN-SUFFIX,hbogoasia.sg",
     "DOMAIN-SUFFIX,hbogoasia.tw"
   ],
-  "unique_rule_count": 33,
+  "unique_rule_count": 29,
   "sources": [
     {
       "name": "Sukka Streaming Taiwan non-IP",

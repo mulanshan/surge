@@ -206,7 +206,7 @@ class AIRoutingTests(unittest.TestCase):
                 self.assertEqual(template_policy(host), "流媒体")
         for host in ("ani.gamer.com.tw", "bahamut.akamaized.net"):
             with self.subTest(host=host):
-                self.assertEqual(template_policy(host), "台北")
+                self.assertEqual(template_policy(host), "台区")
         for host in ("www.douban.com", "movie.douban.com"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "DIRECT")
@@ -216,7 +216,7 @@ class AIRoutingTests(unittest.TestCase):
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")
-        self.assertNotEqual(template_policy("ocsp.digicert.com"), "台北")
+        self.assertNotEqual(template_policy("ocsp.digicert.com"), "台区")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "流媒体")
         self.assertNotEqual(template_policy("ocsp.identrust.com"), "us")
 
