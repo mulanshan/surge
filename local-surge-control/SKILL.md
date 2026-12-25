@@ -128,6 +128,12 @@ different device's credential.
   inspect runtime modules and features (`module show` requires Surge Mac 6.11.0+).
   `module enable <name...>` and `module disable <name...>` each accept multiple
   module names in one operation.
+- `diagnostic-setting list` and `diagnostic-setting set <key> <value>` inspect
+  and manage per-device diagnostic settings (`log-level`, `log-file-size-limit`,
+  `debug-cpu-usage`, `ponte-debug-notification`) across Core `6013000+`
+  (Surge Mac `6.13.0+`, Surge iOS `6.1.0+`, Surge tvOS `6.1.0+`, controller
+  protocol `46+`/`47`). Always read back with `diagnostic-setting list` after
+  mutating a diagnostic setting.
 - `rule match` and `rule explain` evaluate routing offline; on controller
   protocol 41+ (Surge Mac 6.11.0+), both report `rule-source` (profile file/line
   or module) and `matched-sub-rules` inside `RULE-SET`/`DOMAIN-SET`.
@@ -282,18 +288,26 @@ curl -x http://127.0.0.1:6152 -fsS -o /dev/null -w '%{http_code}\n' http://cp.cl
   LAN-bound `0.0.0.0:1132` profiles (`DMIT.conf`, `DMIT-ATV.conf`). Connect local
   Stdio MCP clients through `scripts/surge-mcp-bridge.py` so `X-Key` is read at
   runtime and never stored in `mcp_config.json` or process `argv`.
-- When Mac, iOS/iPadOS, and tvOS all run Surge 6 (Core `6012000`, controller
-  protocol `45`, e.g., Surge Mac `6.12.0 (12900)`, Surge iOS `6.0.1 (4037)`, and
-  Surge tvOS `6.0.1 (4039)`), shared `DMIT-Common.dconf` is no longer constrained
-  to legacy `5.23.0` (Core `6010000`). Still keep loopback-only `http-api-mcp = true`
-  in `DMIT-Mac.conf`, keep `allow-wifi-access = false` on `DMIT.conf` (iPhone /
-  iPad; Ponte uses `:6208` independently), but keep `allow-wifi-access = true`
+- When Mac, iOS/iPadOS, and tvOS all run unified Surge Core `6013xxx` /
+  controller protocol `47` (verified `2026-12-25`: Surge Mac `6.13.1 (13110)`
+  Core `6013001`, Surge iOS `6.1.0 (4063)` Core `6013000`, and Surge tvOS
+  `6.1.0 (4061)` Core `6013000`), the prior `6013000` vs `6012000` cross-version
+  skew is resolved and Smart Group 3.0, rewritten HTTPS Web Dashboard
+  (`http-api-web-dashboard = true` + `http-api-tls = true` backed by the shared
+  `[MITM]` CA in `DMIT-Common.dconf`, served at `https://<host>:1132/web/`),
+  `client-fingerprint`, `ech-config`, and per-device `diagnostic-setting` work
+  across all three platforms. Still keep macOS-only settings (`http-api-mcp = true`
+  bound strictly to `127.0.0.1:1132`, and optional `vif-lockdown`) isolated in
+  `DMIT-Mac.conf`, keep `allow-wifi-access = false` on `DMIT.conf` (iPhone /
+  iPad; Ponte uses `:6208` independently), and keep `allow-wifi-access = true`
   with `proxy-restricted-to-lan = true` on `DMIT-ATV.conf`: the Apple TV is the
   LAN proxy gateway (`192.168.50.107:6152` HTTP / `:6153` SOCKS5) that the
   `mulanshan` containers, `dockerd` pulls and the `host_guard`-locked
   `br-mediaflow` bridge depend on, so turning it off breaks all server egress
-  (see `proxy-gateway/README.md`). Add `update-interval=86400` on `DOMAIN-SET`
-  lines in `DMIT-Common.dconf`, and use cross-compatible values
+  (see `proxy-gateway/README.md`). Remove deprecated `loglevel` /
+  `log-file-size-limit` keys from all three profiles and manage them per device
+  via `diagnostic-setting`. Add `update-interval=86400` on `DOMAIN-SET` lines
+  in `DMIT-Common.dconf`, and use cross-compatible values
   (`block-quic = per-policy` or `auto`, `ipv6 = true`, `ipv6-vif = auto`) across
   all three shells. Keep shared rules in `DMIT-Common.dconf` rather than outer
   shell `[Rule]` sections so Mac GUI additions do not drift from iOS/tvOS. If any

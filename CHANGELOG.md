@@ -3,6 +3,14 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-25
+
+Unified three-device Surge Core `6013xxx` / Controller Protocol `47` audit and `local-surge-control` documentation sync across Mac `6.13.1 (13110)` (Core `6013001`), iPhone `6.1.0 (4063)` (Core `6013000`), and Apple TV `6.1.0 (4061)` (Core `6013000`):
+
+- Updated `local-surge-control/SKILL.md`, `local-surge-control/references/surge-control-reference.md`, and `local-surge-control/test_surge_68_docs_contract.py` to record unified Core `6013xxx` / protocol `47` parity, lifting the 2026-12-04 cross-version restrictions (iOS/tvOS now support Smart Group 3.0, `client-fingerprint`, `ech-config`, DoH3 hang fix, and per-device `diagnostic-setting` over `--remote`, while `http-api-mcp = true` and optional `vif-lockdown` remain isolated to `DMIT-Mac.conf`).
+- Documented the rewritten 6.1 / 6.13 HTTPS Web Dashboard (`http-api-web-dashboard = true` + `http-api-tls = true` backed by the shared `[MITM]` CA in `DMIT-Common.dconf`, verified reachable at `:1132/web/` across Mac, iPhone, and Apple TV) and per-device `diagnostic-setting` management after retiring `loglevel` / `log-file-size-limit` from all three shell profiles.
+- Verified 100% external-resource readiness across all three devices (Mac `51/51`, Apple TV `51/51`, iPhone `59/59`), with Apple TV at `9.1 MB` (`0 ERROR / 0 WARNING`) and iPhone running all 8 private iOS modules at `21.9 MB` (`0 ERROR`).
+
 ## 2026-12-10
 
 Decoupled all Surge modules and response scripts into a dedicated private repository (fronted by Cloudflare Pages Edge Dual-Lock token + Surge client authentication), turning `mulanshan/surge` into a pure rules-only public repository while expanding `rule/Surge/adblock.domainset` to 166 entries:

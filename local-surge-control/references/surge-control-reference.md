@@ -71,6 +71,7 @@ different device's credential.
 | `profile current`, `profile list`, `profile check <name>`, `profile section <list\|get\|set>` | Read-only inspection, validation, or atomic section replacement | Listing and validation are macOS-only; `profile section` requires controller protocol 31+ (Surge Mac 6.11.0+). `profile section get <name>` prints unredacted proxy secrets and must never enter a task transcript. Switching is a mutation covered below. |
 | `policy-group list`, `policy-group get <group>`, `policy-group set <group> <policy>`, `policy-avoid <list\|add\|remove\|clear>` | Inspection, selection mutation, or temporary automatic-group avoidance | Pass `auto` as the policy to clear a manual override on an automatic group; `policy-avoid` requires controller protocol 40+ and clears on restart. Independently read back the resulting selection or avoidance list. |
 | `module list`, `module show <name>`, `feature list`, `feature get <name>` | Read-only runtime state and module inspection | Feature availability depends on the target; System Proxy and Enhanced Mode are macOS-only. `module show` requires Surge Mac 6.11.0+. `module enable <name...>` and `module disable <name...>` accept multiple module names in one operation. |
+| `diagnostic-setting list`, `diagnostic-setting set <key> <value>` | Read-only inspection or per-device diagnostic mutation | Available on Core `6013000+` / controller protocol `46+` (`47` on Mac `6.13.1`, iOS `6.1.0`, tvOS `6.1.0`). Manages `log-level`, `log-file-size-limit`, `debug-cpu-usage`, and `ponte-debug-notification` per device (superseding profile `[General]` `loglevel` / `log-file-size-limit`). Independently read back with `diagnostic-setting list`. |
 | `rule match`, `rule explain` | Read-only offline routing evaluation | On controller protocol 41+ (Surge Mac 6.11.0+), returns `rule-source` (profile file/line or module) and `matched-sub-rules` inside `RULE-SET`/`DOMAIN-SET`. |
 | `capture-filter <list\|get\|set>`, `capture-session <list\|dump\|data>` | Capture filter management and saved capture inspection | Requires controller protocol 36+/37+ (Surge Mac 6.11.0+). `capture-session data` returns raw HTTP request/response bodies and must never enter a task transcript unfiltered. |
 | `dump traffic-stat-breakdown`, `dump traffic-stat-records` | Read-only aggregated traffic rankings | Requires controller protocol 38+/39+ (Surge Mac 6.11.0+); summarize sensitive hostnames before quoting. |
@@ -207,6 +208,12 @@ pattern for this repository. Useful documented resources include:
   Treat session request lists and raw body payloads as sensitive.
 - `/v1/features/mitm`, `/v1/features/rewrite`, `/v1/features/scripting`,
   `/v1/features/capture`: feature state and toggles.
+- `/web/`: Rewritten Surge 6.1 / 6.13 HTTPS Web Dashboard (`http-api-web-dashboard = true`
+  with `http-api-tls = true` in `DMIT-Common.dconf`), served at
+  `https://<host>:1132/web/`. Requires a configured `[MITM]` CA (`ca-p12` and
+  `ca-passphrase`, shared via `DMIT-Common.dconf`) so TLS listeners initialize
+  without `[SGHTTPController] http-api-tls is on but the MITM hasn't been configured`
+  warnings.
 - `/v1/mcp`: Model Context Protocol Streamable HTTP endpoint (`http-api-mcp = true`
   in `[General]`, Surge Mac 6.11.0+ / iOS 6.0+). Enable `http-api-mcp = true`
   **only** on loopback-bound `127.0.0.1:1132` (`DMIT-Mac.conf`) with TLS enabled;
@@ -364,7 +371,7 @@ iPhone and iPad upgraded to Surge 6:
   lines specify `update-interval=86400` so tvOS/iOS refresh `.domainset` payloads
   daily alongside `RULE-SET` lists.
 
-## Surge Mac 6.13.0 / Per-Device Diagnostic Settings Notes
+## Surge Mac 6.13.0 / Per-Device Diagnostic Settings Notes (Historical — Superseded 2026-12-25)
 
 Verified on 2026-12-04 against local Mac (`6.13.0`, build `13000`, Core
 `6013000`, controller protocol `46`, Beta update channel; stable channel is
@@ -388,3 +395,38 @@ remain on Core `6012000` / protocol `45`:
   command` on iOS/tvOS 6.0.1, and `module list` remains unsupported on tvOS.
 - **Do not switch iOS/tvOS to DoH3 yet**: 6.13 fixes DNS-over-HTTP/3 servers
   hanging after many lookups; Core `6012000` still has that bug.
+
+## Surge Mac 6.13.1 / iOS and tvOS 6.1.0 Unified Core 6013xxx / Protocol 47 Notes
+
+Verified on 2026-12-25 across all three live devices: local Mac (`6.13.1`, build
+`13110`, Core `6013001`, controller protocol `47`, macOS `27.2.1`), iPhone
+(`6.1.0`, build `4063`, Core `6013000`, controller protocol `47`, iOS `27.2.1`),
+and Apple TV (`6.1.0`, build `4061`, Core `6013000`, controller protocol `47`,
+tvOS `27.3.1`):
+
+- **Unified Core `6013xxx` & Protocol `47`**: All three platforms now share the
+  Core `6013xxx` engine generation and controller protocol `47`, lifting the
+  2026-12-04 cross-version restrictions. Smart Group 3.0 (first-MB transfer
+  speed scoring, steadier stickiness, unified Google/YouTube & ASN grouping),
+  `client-fingerprint`, `ech-config`, and the Core `6013000` DoH3 hang fix are
+  available across Mac, iOS, and tvOS. Platform-specific keys — loopback-only
+  `http-api-mcp = true` and optional `vif-lockdown` (Enhanced Mode crash/restart
+  egress lockdown, requires Surge Helper) — remain isolated to `DMIT-Mac.conf`.
+- **Per-device `diagnostic-setting` across all three devices**: Deprecated
+  `loglevel` and `log-file-size-limit` keys have been removed from `DMIT-Mac.conf`,
+  `DMIT.conf`, and `DMIT-ATV.conf`. `surge-cli diagnostic-setting list` now
+  succeeds natively on Mac, iPhone, and Apple TV (`log-level: notify`,
+  `log-file-size-limit: default`, `debug-cpu-usage: off`).
+- **Rewritten HTTPS Web Dashboard (`:1132/web/`)**: Enabled via
+  `http-api-web-dashboard = true` and `http-api-tls = true` in
+  `DMIT-Common.dconf` using the shared `[MITM]` CA; verified reachable on Mac
+  (`127.0.0.1:1132`), iPhone, and Apple TV (`192.168.50.107:1132`).
+- **tvOS `6.1.0` remote command surface**: `diagnostic-setting` is now supported
+  over `--remote`; `module list` and `logbook` remain `Unsupported command` on
+  tvOS, and profile edits still deploy from Surge iOS.
+- **Runtime & external-resource baseline**: All external resources verified
+  100% ready (Mac `51/51`, Apple TV `51/51`, iPhone `59/59`), with Apple TV at
+  `9.1 MB` (`0 ERROR / 0 WARNING`) and iPhone running all 8 private iOS modules
+  at `21.9 MB` (`0 ERROR`). Mac `6.13.1` also carries fixes for Enhanced Mode /
+  Gateway Mode new UDP session 300 ms first-packet delay, AnyTLS close-path
+  crashes, and `AND/OR/NOT` sub-rule parameter preservation.
