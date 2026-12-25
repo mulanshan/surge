@@ -268,6 +268,21 @@ class Surge68DocumentationContractTest(unittest.TestCase):
                 self.assertIn("surge-mcp-bridge.py", text)
                 self.assertNotIn("mcp_config.json = ", text)
 
+    def test_surge_613_unified_core_and_diagnostic_settings_are_documented(
+        self,
+    ) -> None:
+        for name, text in self.docs.items():
+            with self.subTest(document=name):
+                self.assertIn("diagnostic-setting", text)
+                self.assertIn("http-api-web-dashboard = true", text)
+                self.assertIn("6013001", text)
+                self.assertIn("6013000", text)
+                self.assertIn("47", text)
+                self.assertRegex(
+                    text,
+                    r"(?s)`vif-lockdown`.{0,240}`DMIT-Mac\.conf`",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
