@@ -98,7 +98,7 @@ class AIRoutingTests(unittest.TestCase):
     def test_tiktok_is_split_from_social_and_uses_us(self):
         tiktok_rules = payload(ROOT / "rule/Surge/tiktok.list")
         social_rules = payload(ROOT / "rule/Surge/social.list")
-        for host in ("www.tiktok.com", "api16-normal-useast5.tiktokv.us", "p16-sign.tiktokcdn-us.com", "p16-tiktokcdn-com.akamaized.net"):
+        for host in ("www.tiktok.com", "api16-normal-useast5.tiktokv.us", "p16-sign.tiktokcdn-us.com", "p16-tiktokcdn-com.akamaized.net", "p16-sign-sg.ibyteimg.com"):
             with self.subTest(host=host):
                 self.assertTrue(any(matches(rule, host) for rule in tiktok_rules))
                 self.assertFalse(any(matches(rule, host) for rule in social_rules))
@@ -116,6 +116,7 @@ class AIRoutingTests(unittest.TestCase):
             "objects.githubusercontent.com", "release-assets.githubusercontent.com", "raw.githubusercontent.com",
             "codeload.github.com", "dl.gvt1.com", "redirector.gvt1.com", "beacons.gvt2.com",
             "www.speedtest.net", "speed.cloudflare.com",
+            "dl.nssurge.com", "sgupd.com", "autoupdate.termius.com", "api.input.im", "cdn.flowmusic.app",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "自动")
@@ -213,6 +214,7 @@ class AIRoutingTests(unittest.TestCase):
         for host in (
             "www.themoviedb.org", "api.themoviedb.org", "image.tmdb.org",
             "webservice.fanart.tv", "private.omdbapi.com", "api.mdblist.com", "musicbrainz.org",
+            "api.theintrodb.org", "mb3admin.com",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "us")

@@ -2,6 +2,7 @@
 # Policy is chosen by the profile, not by this file.
 
 DOMAIN-SUFFIX,771885.xyz
+DOMAIN-SUFFIX,greennet-inc.com
 DOMAIN-SUFFIX,siliconflow.cn
 DOMAIN-SUFFIX,115.com
 DOMAIN-SUFFIX,115cdn.com

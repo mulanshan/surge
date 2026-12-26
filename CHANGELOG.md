@@ -3,6 +3,18 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-26
+
+Multi-device Surge `6.13.1` / `6.1.x` live traffic & log audit rule refinements:
+
+- `rule/Surge/download.list`: added high-volume app updaters, sync, and streaming hosts (`nssurge.com`, `sgupd.com`, `termius.com`, `input.im`, `flowmusic.app`) to offload them from the metered `HK` relay onto `自动` (`us` first).
+- `rule/Surge/dev-mirrors.list`: widened `files.pythonhosted.org` to `pythonhosted.org` so apex/non-`files` requests no longer fall through to `FINAL` (`GEOIP,CN` lookup + `HK`).
+- `rule/Surge/tiktok.list`: added `ibyteimg.com` to prevent international TikTok image CDN traffic from splitting onto `HK`.
+- `rule/Surge/tmdb.list`: added `theintrodb.org` and `mb3admin.com` for Apple TV / Infuse / Emby metadata consistency without `FINAL` DNS fallthrough.
+- `rule/Surge/direct.list`: added verified domestic Alibaba Cloud CDN `greennet-inc.com` (bypassing full-ruleset scan down to `GEOIP,CN`).
+- `rule/Surge/adblock.domainset`: expanded to 171 entries with live-observed ad/tracking infrastructure (`.mtgglobals.com`, `.tremorhub.com`, `.rlcdn.com`, `.company-target.com`).
+- Aligned `rule/Surge/generated/rule-section-managed.conf` (`stream-hk.list` -> `港区`, `streaming.*` -> `流媒体`) with active `DMIT-Common.dconf`.
+
 ## 2026-12-25
 
 Unified three-device Surge Core `6013xxx` / Controller Protocol `47` audit and `local-surge-control` documentation sync across Mac `6.13.1 (13110)` (Core `6013001`), iPhone `6.1.0 (4063)` (Core `6013000`), and Apple TV `6.1.0 (4061)` (Core `6013000`):

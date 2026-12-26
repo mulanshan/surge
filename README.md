@@ -41,7 +41,7 @@
 DOMAIN-SET,https://mulanshan.github.io/surge/rule/Surge/adblock.domainset,REJECT,extended-matching,"update-interval=86400"
 ```
 
-当前范围（166 条精确域名 / 后缀）：
+当前范围（171 条精确域名 / 后缀）：
 
 - Apple 广告归因与 Search Ads：`api-adservices.apple.com`、`iadsdk.apple.com`、`.qwapi.com`
 - Google / AdMob 广告：DoubleClick（`doubleclick.net`、`doubleclick-cn.net`）、Google Ad Services、Google Syndication、`app-ads-services.com` 等
