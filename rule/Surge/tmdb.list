@@ -2,8 +2,8 @@
 #
 # Covers:
 # - TMDB website, API, media, and images: themoviedb.org, tmdb.org
-# - Companion poster/rating/music metadata APIs scraped via ATV gateway:
-#   fanart.tv, omdbapi.com, mdblist.com, musicbrainz.org
+# - Companion poster/rating/music/intro-skip/Emby metadata APIs scraped via ATV gateway:
+#   fanart.tv, omdbapi.com, mdblist.com, musicbrainz.org, theintrodb.org, mb3admin.com
 
 DOMAIN-SUFFIX,themoviedb.org
 DOMAIN-SUFFIX,tmdb.org
@@ -11,3 +11,5 @@ DOMAIN-SUFFIX,fanart.tv
 DOMAIN-SUFFIX,omdbapi.com
 DOMAIN-SUFFIX,mdblist.com
 DOMAIN-SUFFIX,musicbrainz.org
+DOMAIN-SUFFIX,theintrodb.org
+DOMAIN-SUFFIX,mb3admin.com

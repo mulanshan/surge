@@ -154,6 +154,10 @@ mon3-misc.fqnovel.com
 .yellowblue.io
 .yieldmo.com
 .zemanta.com
+.mtgglobals.com
+.tremorhub.com
+.rlcdn.com
+.company-target.com
 
 # 网页弹窗、跳转与高风险广告网络。只拦独立广告基础设施，不碰页面主站或媒体 CDN。
 .adsterra.com

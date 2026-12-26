@@ -101,6 +101,10 @@ EXPECTED_WEB_ENTRIES = {
     ".whitetrafsa.com",
     ".puata.info",
     ".3lift.com",
+    ".mtgglobals.com",
+    ".tremorhub.com",
+    ".rlcdn.com",
+    ".company-target.com",
 }
 
 

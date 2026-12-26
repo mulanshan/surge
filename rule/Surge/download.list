@@ -31,3 +31,10 @@ DOMAIN-SUFFIX,speedtestcustom.com
 DOMAIN-SUFFIX,ookla.com
 DOMAIN-SUFFIX,ooklaserver.net
 DOMAIN,speed.cloudflare.com
+
+# High-volume app updaters, sync & audio streams offloaded from metered HK relay
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,sgupd.com
+DOMAIN-SUFFIX,termius.com
+DOMAIN-SUFFIX,input.im
+DOMAIN-SUFFIX,flowmusic.app
