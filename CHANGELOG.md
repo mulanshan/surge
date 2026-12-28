@@ -3,6 +3,17 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-28
+
+Ruleset consolidation for the simplified 100% self-hosted profile (policy groups trimmed to 10 visible; `视频` merged into `自动`):
+
+- Added `rule/Surge/us-priority.list` (`自动`): merges `us-sites.list` and the non-BT Western scraper entries of `scrape-west.list`, adds measured `FINAL` leaks `hcaptcha.com`, `stripecdn.com`, `stripe.network`, and drops `static.cloudflareinsights.com` so it no longer shadows `generated/openai.list` (AI).
+- Added `rule/Surge/bulk-download.list` (`自动`): lossless merge of `tmdb.list`, `docker-oci.list`, `dev-mirrors.list`, `download.list` (asserted as a superset in `scripts/test_ai_routing.py`).
+- `rule/Surge/tw-sites.list`: moved the 8 public BT index sites (Nyaa / 1337x / TorrentGalaxy / YTS / EZTV / TokyoTosho) here from the profile's inline `中转` rules and added Apple TV gateway leak `1lou.me`; placement must stay after PrivateTracker.
+- `managed-rules.yaml` / `generated/stream-hk.list`: added `DOMAIN-KEYWORD,tvbanywhere` so TVB Anywhere stays on `港区` instead of following `流媒体` switching.
+- `generated/rule-section-managed.conf`: references the merged lists; TMDB now follows `自动` (same as the live profile), with routing tests updated.
+- Legacy `us-sites.list`, `scrape-west.list`, `tmdb.list`, `docker-oci.list`, `dev-mirrors.list`, `download.list` are kept for one transition week, then removed.
+
 ## 2026-12-26
 
 Multi-device Surge `6.13.1` / `6.1.x` live traffic & log audit rule refinements:

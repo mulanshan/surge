@@ -217,10 +217,39 @@ class AIRoutingTests(unittest.TestCase):
             "api.theintrodb.org", "mb3admin.com",
         ):
             with self.subTest(host=host):
-                self.assertEqual(template_policy(host), "us")
+                self.assertEqual(template_policy(host), "自动")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "台区")
         self.assertNotEqual(template_policy("ocsp.digicert.com"), "流媒体")
         self.assertNotEqual(template_policy("ocsp.identrust.com"), "us")
+
+    def test_merged_us_priority_bulk_and_taiwan_routing(self):
+        # us-priority.list must not shadow the AI route for Cloudflare Insights.
+        us_priority = payload(ROOT / "rule/Surge/us-priority.list")
+        self.assertFalse(any(matches(rule, "static.cloudflareinsights.com") for rule in us_priority))
+        self.assertEqual(template_policy("static.cloudflareinsights.com"), "us")
+        for host in (
+            "challenges.cloudflare.com", "js.hcaptcha.com", "b.stripecdn.com", "m.stripe.network",
+            "linux.do", "www.v2ex.com", "www.1pondo.tv", "api.theporndb.net",
+        ):
+            with self.subTest(host=host):
+                self.assertEqual(template_policy(host), "自动")
+        # bulk-download.list keeps every entry of the four lists it replaces.
+        bulk = set(payload(ROOT / "rule/Surge/bulk-download.list"))
+        for legacy in ("tmdb.list", "docker-oci.list", "dev-mirrors.list", "download.list"):
+            with self.subTest(legacy=legacy):
+                self.assertTrue(set(payload(ROOT / "rule/Surge" / legacy)) <= bulk)
+        for host in ("registry-1.docker.io", "ghcr.io", "pypi.org", "deb.debian.org"):
+            with self.subTest(host=host):
+                self.assertEqual(template_policy(host), "自动")
+        # Public BT indexers and 1lou.me leave through the Taiwan residential exit.
+        for host in (
+            "nyaa.si", "sukebei.nyaa.si", "nyaa.land", "1337x.to", "torrentgalaxy.one",
+            "yts.lt", "yts.pw", "eztv.re", "www.tokyotosho.info", "www.1lou.me",
+        ):
+            with self.subTest(host=host):
+                self.assertEqual(template_policy(host), "台区")
+        # TVB Anywhere stays Hong Kong-locked instead of following 流媒体 switching.
+        self.assertEqual(template_policy("www.tvbanywhere.com"), "港区")
 
     def test_cookie_sync_hosts_use_shared_exits(self):
         # Cookie-bearing hosts must leave through the same exit as the

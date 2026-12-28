@@ -123,16 +123,45 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/socia
 
 `social.list` 覆盖 Meta 家族（`meta.com`（含 `auth.meta.com` / `accountscenter.meta.com`）、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus、Muse / Meta AI）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（不含 `DOMAIN-KEYWORD` 子串扫描）。自 2026-12-10 起主配置 `社交` 组默认走 `HK`（中转链路延迟约 44 ms，对比 `us` 约 168 ms）。全屋终端与 mulanshan 服务器容器（统一接入 ATV Surge `192.168.50.107:6152`）共用同一 `社交` 出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致；同一 Meta 账号的社交、Meta AI 与账号中心也因此始终共用一个出口。Grok / xAI 在香港受限，继续留在 `ai.list`。
 
-### 大文件下载与测速
+### 大流量下载、元数据与镜像拉取
 
-文件：[rule/Surge/download.list](rule/Surge/download.list)
+文件：[rule/Surge/bulk-download.list](rule/Surge/bulk-download.list)
 
 ```ini
 # 放在 google / global 之前
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/download.list,自动,extended-matching,no-resolve
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/bulk-download.list,自动,extended-matching
 ```
 
-`HK` 出口依赖两台阿里云 CDT 中转（每台每月 200 GB，按公网出方向计费）。GitHub Releases / raw / codeload / LFS 等内容 CDN、Google `gvt1.com` / `gvt2.com` 二进制分发以及 Speedtest / Cloudflare 测速原本会落入 `global` → `Proxy (HK)`，此列表把它们交给 `自动`（`us` 优先）。GitHub 网页与 API 保持走 HK 以换取低延迟；Hugging Face 已由 `ai.list` 走 `us`，不重复收录。
+合并原 `tmdb.list`、`docker-oci.list`、`dev-mirrors.list`、`download.list`（内容不变，由 `scripts/test_ai_routing.py` 断言为完整超集），统一交给 `自动`（`us` 优先）：
+
+- 影视/音乐元数据：TMDB 网站/API/图片、`fanart.tv`、`omdbapi.com`、`mdblist.com`、`musicbrainz.org`、`theintrodb.org`、`mb3admin.com`
+- Docker / OCI：Docker Hub 认证/索引/仓库、`docker.io`/`docker.com`、镜像层 CDN、GHCR
+- 构建镜像：Debian/Ubuntu/Alpine/PostgreSQL/PyPI/npm/crates/Go/Rust
+- GitHub Releases / raw / codeload / LFS 内容 CDN、Google `gvt1.com`/`gvt2.com`、Speedtest / Cloudflare 测速及高频应用更新
+
+`HK` 出口依赖计量的阿里云 CDT 中转，这些主机若落入 `global` → `Proxy (HK)` 会快速消耗额度。GitHub 网页与 API 保持走 HK 以换取低延迟；Hugging Face 已由 `ai.list` 走 `us`。旧的 4 个文件暂时保留做过渡兼容，稳定后移除。
+
+### 美西优先站点
+
+文件：[rule/Surge/us-priority.list](rule/Surge/us-priority.list)
+
+```ini
+# 放在 AI 与 PrivateTracker 规则之前
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/us-priority.list,自动,extended-matching
+```
+
+合并原 `us-sites.list` 与 `scrape-west.list` 中的欧美刮削站：Cloudflare 人机验证组件、`hcaptcha.com`、Stripe 支付组件 CDN（`stripecdn.com`/`stripe.network`）、需同出口的论坛（linux.do / NodeSeek / V2EX）与欧美刮削源。`static.cloudflareinsights.com` 特意不收录，避免截胡 `generated/openai.list` 的 AI 出口。
+
+### 台湾出口站点与公开 BT 索引
+
+文件：[rule/Surge/tw-sites.list](rule/Surge/tw-sites.list)
+
+```ini
+# 放在 PrivateTracker 之后（u2.dmhy.org 是 PT，dmhy.org 走台区）
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tw-sites.list,台区,extended-matching
+```
+
+覆盖观影网、`4ktop.com`、色花、`javdb`、动漫花园等刮削/索引站，以及公开 BT 索引与 RSS（Nyaa、1337x、TorrentGalaxy、YTS、EZTV、TokyoTosho、`1lou.me`）。仅走网页/RSS 检索，实际 BT 传输由服务器直连；使用台湾原生家宽出口，抗 Cloudflare 反爬且与主力出口 IP 隔离。
 
 ### 海外网页视频
 
@@ -177,31 +206,6 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/douba
 ```
 
 覆盖豆瓣网页、移动网页、App/API 与 `douban.fm` 这些带登录 Cookie 的域名。日常状态下全终端与 mulanshan 服务器容器（经 ATV Surge 统一网关）及 Emby 神医助手统一走家庭宽带 `DIRECT` 直连，保持浏览器与 CookieCloud 同出口 IP；当未来需要大批量刮削时，仅需将此处切回 `台区` 出口即可全局生效。不带 Cookie 的图片 CDN `doubanio.com` 始终走 `DIRECT` 直连。
-
-### TMDb
-
-文件：[rule/Surge/tmdb.list](rule/Surge/tmdb.list)
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tmdb.list,us,extended-matching,no-resolve
-```
-
-覆盖 The Movie Database 网站、API、图片资源域名，以及同走网关代理的配套影视/音乐元数据刮削接口（`fanart.tv`、`omdbapi.com`、`mdblist.com`、`musicbrainz.org`）。当前活跃配置（`DMIT-Common.dconf`）与参考模板统一走单跳高速出口 `us`（全屋终端与 mulanshan 服务器共享）；使用时按自己的策略组替换。
-
-### Docker / OCI 镜像拉取
-
-文件：[rule/Surge/docker-oci.list](rule/Surge/docker-oci.list)
-
-```ini
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/docker-oci.list,自动,extended-matching,no-resolve
-```
-
-分流对象：
-
-- Docker Hub 认证、索引、仓库和网页入口：`auth.docker.io`、`registry-1.docker.io`、`index.docker.io`、`registry.hub.docker.com`、`hub.docker.com`
-- Docker 官方域名族：`docker.io`、`docker.com`
-- Docker 镜像层下载 CDN：`production.cloudflare.docker.com`、`cloudflarestorage.com`
-- GitHub Container Registry 和包容器下载域名：`ghcr.io`、`pkg-containers.githubusercontent.com`
 
 ### 番茄小说回国分流
 

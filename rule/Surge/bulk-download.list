@@ -1,0 +1,75 @@
+# Bulk / metadata traffic routed to the 自动 group (us first; aligned with DMIT-Common.dconf)
+# Policy is chosen by the profile, not by this file.
+#
+# Merges the retired tmdb.list + docker-oci.list + dev-mirrors.list + download.list.
+# Why: the HK exit rides on metered Aliyun CDT relays. These hosts otherwise fall
+# through to global.domainset -> Proxy (HK), where one model pull, image pull,
+# release download or speed test can burn a large share of the relay quota.
+# Interactive pages stay on HK: github.com, api.github.com, avatars / gist hosts
+# are intentionally NOT listed here. Hugging Face is routed by ai.list.
+# Must be placed before google.domainset and global.domainset in the profile.
+
+# Media metadata APIs (TMDB, posters, ratings, music, intro-skip, Emby)
+DOMAIN-SUFFIX,themoviedb.org
+DOMAIN-SUFFIX,tmdb.org
+DOMAIN-SUFFIX,fanart.tv
+DOMAIN-SUFFIX,omdbapi.com
+DOMAIN-SUFFIX,mdblist.com
+DOMAIN-SUFFIX,musicbrainz.org
+DOMAIN-SUFFIX,theintrodb.org
+DOMAIN-SUFFIX,mb3admin.com
+
+# Docker / OCI image pulls (Docker Hub, layer CDN, GHCR)
+DOMAIN,auth.docker.io
+DOMAIN,registry-1.docker.io
+DOMAIN,index.docker.io
+DOMAIN,registry.hub.docker.com
+DOMAIN,hub.docker.com
+DOMAIN-SUFFIX,docker.io
+DOMAIN-SUFFIX,docker.com
+DOMAIN,production.cloudflare.docker.com
+DOMAIN-SUFFIX,cloudflarestorage.com
+DOMAIN,ghcr.io
+DOMAIN,pkg-containers.githubusercontent.com
+
+# Build / package mirrors
+DOMAIN-SUFFIX,deb.debian.org
+DOMAIN-SUFFIX,security.debian.org
+DOMAIN-SUFFIX,archive.ubuntu.com
+DOMAIN-SUFFIX,security.ubuntu.com
+DOMAIN-SUFFIX,dl-cdn.alpinelinux.org
+DOMAIN-SUFFIX,pypi.org
+DOMAIN-SUFFIX,pythonhosted.org
+DOMAIN-SUFFIX,registry.npmjs.org
+DOMAIN-SUFFIX,crates.io
+DOMAIN-SUFFIX,proxy.golang.org
+DOMAIN-SUFFIX,postgresql.org
+DOMAIN-SUFFIX,rust-lang.org
+
+# GitHub release / archive / LFS / raw content CDNs
+DOMAIN,objects.githubusercontent.com
+DOMAIN,objects-origin.githubusercontent.com
+DOMAIN,release-assets.githubusercontent.com
+DOMAIN,github-releases.githubusercontent.com
+DOMAIN,github-cloud.githubusercontent.com
+DOMAIN,media.githubusercontent.com
+DOMAIN,raw.githubusercontent.com
+DOMAIN,codeload.github.com
+
+# Google client binaries / Chrome component updates (only partially in google.domainset)
+DOMAIN-SUFFIX,gvt1.com
+DOMAIN-SUFFIX,gvt2.com
+
+# Speed tests (test the unmetered exit, never the metered relay)
+DOMAIN-SUFFIX,speedtest.net
+DOMAIN-SUFFIX,speedtestcustom.com
+DOMAIN-SUFFIX,ookla.com
+DOMAIN-SUFFIX,ooklaserver.net
+DOMAIN,speed.cloudflare.com
+
+# High-volume app updaters, sync & audio streams
+DOMAIN-SUFFIX,nssurge.com
+DOMAIN-SUFFIX,sgupd.com
+DOMAIN-SUFFIX,termius.com
+DOMAIN-SUFFIX,input.im
+DOMAIN-SUFFIX,flowmusic.app

@@ -8,7 +8,8 @@
     "extended-matching"
   ],
   "included_rules": [
-    "DOMAIN-SUFFIX,hoy.tv"
+    "DOMAIN-SUFFIX,hoy.tv",
+    "DOMAIN-KEYWORD,tvbanywhere"
   ],
   "excluded_rules": [
     "DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com",
@@ -24,7 +25,7 @@
     "DOMAIN-SUFFIX,hbogoasia.sg",
     "DOMAIN-SUFFIX,hbogoasia.tw"
   ],
-  "unique_rule_count": 20,
+  "unique_rule_count": 21,
   "sources": [
     {
       "name": "Sukka Streaming Hong Kong non-IP",
