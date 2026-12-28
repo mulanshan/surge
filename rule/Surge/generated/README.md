@@ -48,7 +48,7 @@ scripts/generate-managed-surge-rules.py --refresh-sources --only microsoft --sou
 | hbo-usa | `hbo-usa.list` | - | `流媒体` | 24 |
 | prime-video | `prime-video.list` | - | `流媒体` | 18 |
 | streaming | `streaming.list` | `streaming.domainset` (246) + `streaming.non-domain.list` (61) | `流媒体` | 307 |
-| stream-hk | `stream-hk.list` | - | `港区` | 20 |
+| stream-hk | `stream-hk.list` | - | `港区` | 21 |
 | stream-tw | `stream-tw.list` | - | `台区` | 29 |
 | stream-jp | `stream-jp.list` | - | `日区` | 33 |
 | stream-us | `stream-us.list` | - | `us` | 54 |

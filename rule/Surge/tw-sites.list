@@ -1,5 +1,6 @@
-# Taiwan exit sites: gying, 4ktop, metadata/index sites (policy: Taiwan exit)
+# Taiwan exit sites: gying, 4ktop, metadata/index sites and public BT indexers (policy: Taiwan exit)
 # Policy is chosen by the profile, not by this file.
+# Must follow PrivateTracker rules in the profile (u2.dmhy.org is PT, dmhy.org goes Taiwan).
 
 DOMAIN-SUFFIX,xn--wcv59z.com
 DOMAIN-SUFFIX,xn--74qz10cqsltibh40akss.com
@@ -48,3 +49,14 @@ DOMAIN-SUFFIX,missav.ws
 DOMAIN-SUFFIX,ppvdatabank.com
 DOMAIN-SUFFIX,tellme.pw
 DOMAIN-SUFFIX,missav123.com
+DOMAIN-SUFFIX,1lou.me
+
+# Public BT index / RSS sites (web & RSS only; actual BT transfer runs DIRECT on the server)
+DOMAIN-SUFFIX,nyaa.si
+DOMAIN-SUFFIX,nyaa.land
+DOMAIN-SUFFIX,1337x.to
+DOMAIN-SUFFIX,torrentgalaxy.one
+DOMAIN-SUFFIX,yts.lt
+DOMAIN-SUFFIX,yts.pw
+DOMAIN-SUFFIX,eztv.re
+DOMAIN-SUFFIX,tokyotosho.info

@@ -387,6 +387,7 @@ sets:
       - extended-matching
     include_rules:
       - DOMAIN-SUFFIX,hoy.tv
+      - DOMAIN-KEYWORD,tvbanywhere
     exclude_rules:
       - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
       - DOMAIN,hbolb.onwardsmg.com
