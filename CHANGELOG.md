@@ -3,6 +3,14 @@
 Release and rollout records for this repository. Runtime audit documents under
 `docs/` are frozen point-in-time snapshots; ongoing change history lives here.
 
+## 2026-12-29
+
+Crawler egress isolation from `DMIT-HK` / `DMIT-US` onto Taiwan exit (`台区`: `HiNet家宽 → 台北`):
+
+- `rule/Surge/tw-sites.list`: added leaked scraper/metadata/news hosts (`re0.me`, `hdhive.online`, `hdhive.com`, `mvdc.top`, `zaobao.com`, `zaobao.com.sg`, `mktnews.net`) and relocated the 11 Western scraper sources (`theporndb.net`, `r18.dev`, `metadataapi.net`, `1pondo.tv`, `10musume.com`, `caribbeancom.com`, `caribbeancompr.com`, `heydouga.com`, `heyzo.com`, `pacopacomama.com`, `tokyo-hot.com`) here from `us-priority.list`.
+- `rule/Surge/us-priority.list`: kept strictly to Cloudflare/hCaptcha challenges, Stripe widget CDNs, and forums sharing one exit.
+- `scripts/test_ai_routing.py`, `README.md`, and `generated/rule-section-managed.conf`: aligned tests and documentation.
+
 ## 2026-12-28
 
 Ruleset consolidation for the simplified 100% self-hosted profile (policy groups trimmed to 10 visible; `视频` merged into `自动`):

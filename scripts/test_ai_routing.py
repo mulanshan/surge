@@ -229,7 +229,7 @@ class AIRoutingTests(unittest.TestCase):
         self.assertEqual(template_policy("static.cloudflareinsights.com"), "us")
         for host in (
             "challenges.cloudflare.com", "js.hcaptcha.com", "b.stripecdn.com", "m.stripe.network",
-            "linux.do", "www.v2ex.com", "www.1pondo.tv", "api.theporndb.net",
+            "linux.do", "www.v2ex.com",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "自动")
@@ -241,10 +241,13 @@ class AIRoutingTests(unittest.TestCase):
         for host in ("registry-1.docker.io", "ghcr.io", "pypi.org", "deb.debian.org"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "自动")
-        # Public BT indexers and 1lou.me leave through the Taiwan residential exit.
+        # Public BT indexers, Western/metadata scrapers, and news crawlers leave through Taiwan exit (isolated from DMIT).
         for host in (
             "nyaa.si", "sukebei.nyaa.si", "nyaa.land", "1337x.to", "torrentgalaxy.one",
             "yts.lt", "yts.pw", "eztv.re", "www.tokyotosho.info", "www.1lou.me",
+            "re0.me", "hdhive.online", "hdhive.com", "user.mvdc.top",
+            "www.1pondo.tv", "api.theporndb.net", "r18.dev", "www.caribbeancom.com",
+            "www.zaobao.com", "www.zaobao.com.sg", "mktnews.net",
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "台区")

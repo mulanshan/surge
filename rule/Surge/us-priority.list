@@ -1,11 +1,11 @@
-# US-priority sites: Cloudflare challenge/captcha components, forums that must share
-# one exit, payment captcha/CDN helpers, and Western scraper sources (policy: 自动).
+# US-priority sites: Cloudflare challenge/captcha components, payment captcha/CDN
+# helpers, and forums that must share one exit (policy: 自动).
 # Policy is chosen by the profile, not by this file.
 #
-# Merges the retired us-sites.list + non-BT entries of scrape-west.list.
 # static.cloudflareinsights.com is intentionally NOT listed: generated/openai.list
 # already routes it to the AI group, and listing it here would shadow that rule.
-# Public BT index sites moved to tw-sites.list (Taiwan residential exit).
+# Public BT index sites and Western scraper sources live in tw-sites.list
+# (Taiwan residential exit) to keep scraper traffic isolated from DMIT-US.
 
 # Cloudflare challenge / captcha components
 DOMAIN-SUFFIX,challenges.cloudflare.com
@@ -27,16 +27,3 @@ DOMAIN-SUFFIX,nodeimage.com
 DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,huangguoai.com
-
-# Western scraper sources (must precede PrivateTracker rules in the profile)
-DOMAIN-SUFFIX,10musume.com
-DOMAIN-SUFFIX,1pondo.tv
-DOMAIN-SUFFIX,caribbeancom.com
-DOMAIN-SUFFIX,caribbeancompr.com
-DOMAIN-SUFFIX,heydouga.com
-DOMAIN-SUFFIX,heyzo.com
-DOMAIN-SUFFIX,metadataapi.net
-DOMAIN-SUFFIX,pacopacomama.com
-DOMAIN-SUFFIX,r18.dev
-DOMAIN-SUFFIX,theporndb.net
-DOMAIN-SUFFIX,tokyo-hot.com
