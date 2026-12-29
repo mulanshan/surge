@@ -912,7 +912,30 @@ class RepositoryInvariantTests(unittest.TestCase):
         ):
             with self.subTest(excluded=excluded):
                 self.assertNotIn(excluded, bahamut_lines)
-        self.assertIn("DOMAIN-SUFFIX,gamer.com.tw", bahamut_lines)
+        for required in (
+            "DOMAIN-SUFFIX,gamer.com.tw",
+            "DOMAIN,gamer-cds.cdn.hinet.net",
+            "DOMAIN,gamer2-cds.cdn.hinet.net",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(required, bahamut_lines)
+
+        stream_tw_lines = set(
+            (ROOT / "rule/Surge/generated/stream-tw.list")
+            .read_text(encoding="utf-8")
+            .splitlines()
+        )
+        for moved in (
+            "DOMAIN,gamer-cds.cdn.hinet.net",
+            "DOMAIN,gamer2-cds.cdn.hinet.net",
+            "DOMAIN-SUFFIX,ani.gamer.com.tw",
+            "DOMAIN-SUFFIX,api.gamer.com.tw",
+            "DOMAIN-SUFFIX,bahamut.com.tw",
+            "DOMAIN-SUFFIX,viblast.com",
+            "USER-AGENT,Anime*",
+        ):
+            with self.subTest(moved=moved):
+                self.assertNotIn(moved, stream_tw_lines)
 
         hbo_lines = set(
             (ROOT / "rule/Surge/generated/hbo-usa.list")

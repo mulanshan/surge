@@ -268,11 +268,14 @@ sets:
 
   - id: bahamut
     name: Bahamut
-    description: Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台区, excluding unrelated upstream CA / Google / ISP domains.
+    description: Bahamut (巴哈姆特动画疯) HK/Macau-compatible anime streaming routed to 港区 alongside TVB/ViuTV to save Taiwan GCP quota, including legacy HiNet media hosts and excluding unrelated upstream CA / Google / ISP domains.
     output: bahamut.list
-    suggested_policy: 台区
+    suggested_policy: 港区
     suggested_options:
       - extended-matching
+    include_rules:
+      - DOMAIN,gamer-cds.cdn.hinet.net
+      - DOMAIN,gamer2-cds.cdn.hinet.net
     exclude_rules:
       - DOMAIN-SUFFIX,digicert.com
       - DOMAIN-SUFFIX,gvt1.com
@@ -411,7 +414,7 @@ sets:
 
   - id: stream-tw
     name: Streaming Taiwan
-    description: Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood, Bahamut); HBO/Max and shared Brightcove hosts are excluded.
+    description: Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood); Bahamut (routed via bahamut.list to 港区), HBO/Max, and shared Brightcove hosts are excluded.
     output: stream-tw.list
     suggested_policy: 台区
     suggested_options:
@@ -423,10 +426,15 @@ sets:
       - USER-AGENT,TaiwanGood*
     exclude_rules:
       - DOMAIN,44wilhpljf.execute-api.ap-southeast-1.amazonaws.com
+      - DOMAIN,gamer-cds.cdn.hinet.net
+      - DOMAIN,gamer2-cds.cdn.hinet.net
       - DOMAIN,hbolb.onwardsmg.com
       - DOMAIN,hbounify-prod.evergent.com
       - DOMAIN,manifest.prod.boltdns.net
       - DOMAIN,players.brightcove.net
+      - DOMAIN-SUFFIX,ani.gamer.com.tw
+      - DOMAIN-SUFFIX,api.gamer.com.tw
+      - DOMAIN-SUFFIX,bahamut.com.tw
       - DOMAIN-SUFFIX,hboasia.com
       - DOMAIN-SUFFIX,hbogoasia.com
       - DOMAIN-SUFFIX,hbogoasia.hk
@@ -434,6 +442,8 @@ sets:
       - DOMAIN-SUFFIX,hbogoasia.ph
       - DOMAIN-SUFFIX,hbogoasia.sg
       - DOMAIN-SUFFIX,hbogoasia.tw
+      - DOMAIN-SUFFIX,viblast.com
+      - USER-AGENT,Anime*
     sources:
       - name: Sukka Streaming Taiwan non-IP
         snapshot: rule/Surge/upstream/sukka/non_ip/stream_tw.conf

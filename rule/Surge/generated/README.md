@@ -43,13 +43,13 @@ scripts/generate-managed-surge-rules.py --refresh-sources --only microsoft --sou
 | telegram | `telegram.list` | - | `Proxy` | 28 |
 | apple-tv | `apple-tv.list` | - | `流媒体` | 10 |
 | netflix | `netflix.list` | `netflix.domainset` (32) + `netflix.non-domain.list` (1125) | `Netflix` | 1157 |
-| bahamut | `bahamut.list` | - | `台区` | 5 |
+| bahamut | `bahamut.list` | - | `港区` | 7 |
 | disney | `disney.list` | `disney.domainset` (172) + `disney.non-domain.list` (1) | `流媒体` | 173 |
 | hbo-usa | `hbo-usa.list` | - | `流媒体` | 24 |
 | prime-video | `prime-video.list` | - | `流媒体` | 18 |
 | streaming | `streaming.list` | `streaming.domainset` (246) + `streaming.non-domain.list` (61) | `流媒体` | 307 |
 | stream-hk | `stream-hk.list` | - | `港区` | 21 |
-| stream-tw | `stream-tw.list` | - | `台区` | 29 |
+| stream-tw | `stream-tw.list` | - | `台区` | 22 |
 | stream-jp | `stream-jp.list` | - | `日区` | 33 |
 | stream-us | `stream-us.list` | - | `us` | 54 |
 | paypal | `paypal.list` | `paypal.domainset` (246) + `paypal.non-domain.list` (2) | `自动` | 248 |

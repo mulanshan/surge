@@ -205,7 +205,15 @@ class AIRoutingTests(unittest.TestCase):
         ):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "流媒体")
-        for host in ("ani.gamer.com.tw", "bahamut.akamaized.net"):
+        for host in (
+            "ani.gamer.com.tw",
+            "bahamut.akamaized.net",
+            "gamer-cds.cdn.hinet.net",
+            "gamer2-cds.cdn.hinet.net",
+        ):
+            with self.subTest(host=host):
+                self.assertEqual(template_policy(host), "港区")
+        for host in ("www.kktv.com.tw", "www.litv.tv"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "台区")
         for host in ("www.douban.com", "movie.douban.com"):

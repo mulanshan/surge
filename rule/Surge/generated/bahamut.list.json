@@ -2,18 +2,21 @@
   "id": "bahamut",
   "name": "Bahamut",
   "output": "rule/Surge/generated/bahamut.list",
-  "description": "Bahamut (巴哈姆特动画疯) Taiwan-exclusive anime streaming routed to 台区, excluding unrelated upstream CA / Google / ISP domains.",
-  "suggested_policy": "台区",
+  "description": "Bahamut (巴哈姆特动画疯) HK/Macau-compatible anime streaming routed to 港区 alongside TVB/ViuTV to save Taiwan GCP quota, including legacy HiNet media hosts and excluding unrelated upstream CA / Google / ISP domains.",
+  "suggested_policy": "港区",
   "suggested_options": [
     "extended-matching"
   ],
-  "included_rules": [],
+  "included_rules": [
+    "DOMAIN,gamer-cds.cdn.hinet.net",
+    "DOMAIN,gamer2-cds.cdn.hinet.net"
+  ],
   "excluded_rules": [
     "DOMAIN-SUFFIX,digicert.com",
     "DOMAIN-SUFFIX,gvt1.com",
     "DOMAIN-SUFFIX,hinet.net"
   ],
-  "unique_rule_count": 5,
+  "unique_rule_count": 7,
   "sources": [
     {
       "name": "blackmatrix7 Bahamut",
