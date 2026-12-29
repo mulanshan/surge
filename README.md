@@ -150,7 +150,7 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/bulk-
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/us-priority.list,自动,extended-matching
 ```
 
-合并原 `us-sites.list` 与 `scrape-west.list` 中的欧美刮削站：Cloudflare 人机验证组件、`hcaptcha.com`、Stripe 支付组件 CDN（`stripecdn.com`/`stripe.network`）、需同出口的论坛（linux.do / NodeSeek / V2EX）与欧美刮削源。`static.cloudflareinsights.com` 特意不收录，避免截胡 `generated/openai.list` 的 AI 出口。
+合并原 `us-sites.list` 及实测漏网验证组件：Cloudflare 人机验证组件、`hcaptcha.com`、Stripe 支付组件 CDN（`stripecdn.com`/`stripe.network`）与需同出口的论坛（linux.do / NodeSeek / V2EX）。`static.cloudflareinsights.com` 特意不收录，避免截胡 `generated/openai.list` 的 AI 出口；欧美刮削源已统一迁入 `tw-sites.list` 与主力 DMIT IP 隔离。
 
 ### 台湾出口站点与公开 BT 索引
 
@@ -161,7 +161,7 @@ RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/us-pr
 RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tw-sites.list,台区,extended-matching
 ```
 
-覆盖观影网、`4ktop.com`、色花、`javdb`、动漫花园等刮削/索引站，以及公开 BT 索引与 RSS（Nyaa、1337x、TorrentGalaxy、YTS、EZTV、TokyoTosho、`1lou.me`）。仅走网页/RSS 检索，实际 BT 传输由服务器直连；使用台湾原生家宽出口，抗 Cloudflare 反爬且与主力出口 IP 隔离。
+覆盖观影网、`4ktop.com`、`re0.me`/`hdhive`、色花、`javdb`/`mvdc.top`、动漫花园、欧美非日区刮削源（`theporndb.net`/`r18.dev`/`1pondo.tv` 等 11 站）、海外新闻爬虫源（`zaobao.com`/`zaobao.com.sg`/`mktnews.net`），以及公开 BT 索引与 RSS（Nyaa、1337x、TorrentGalaxy、YTS、EZTV、TokyoTosho、`1lou.me`）。仅走网页/RSS 检索，实际 BT 传输由服务器直连；使用台湾原生家宽（+ GCP 台北备胎）出口，抗 Cloudflare 反爬且彻底与主力 DMIT 出口 IP 隔离。
 
 ### 海外网页视频
 

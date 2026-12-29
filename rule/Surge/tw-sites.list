@@ -50,6 +50,28 @@ DOMAIN-SUFFIX,ppvdatabank.com
 DOMAIN-SUFFIX,tellme.pw
 DOMAIN-SUFFIX,missav123.com
 DOMAIN-SUFFIX,1lou.me
+DOMAIN-SUFFIX,re0.me
+DOMAIN-SUFFIX,hdhive.online
+DOMAIN-SUFFIX,hdhive.com
+DOMAIN-SUFFIX,mvdc.top
+
+# Western / non-JP scraper sources (isolated from DMIT-US onto Taiwan residential/GCP-TW exit)
+DOMAIN-SUFFIX,10musume.com
+DOMAIN-SUFFIX,1pondo.tv
+DOMAIN-SUFFIX,caribbeancom.com
+DOMAIN-SUFFIX,caribbeancompr.com
+DOMAIN-SUFFIX,heydouga.com
+DOMAIN-SUFFIX,heyzo.com
+DOMAIN-SUFFIX,metadataapi.net
+DOMAIN-SUFFIX,pacopacomama.com
+DOMAIN-SUFFIX,r18.dev
+DOMAIN-SUFFIX,theporndb.net
+DOMAIN-SUFFIX,tokyo-hot.com
+
+# Overseas news / feed crawlers (isolated from DMIT-HK)
+DOMAIN-SUFFIX,zaobao.com
+DOMAIN-SUFFIX,zaobao.com.sg
+DOMAIN-SUFFIX,mktnews.net
 
 # Public BT index / RSS sites (web & RSS only; actual BT transfer runs DIRECT on the server)
 DOMAIN-SUFFIX,nyaa.si
