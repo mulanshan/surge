@@ -212,7 +212,7 @@ class AIRoutingTests(unittest.TestCase):
             "gamer2-cds.cdn.hinet.net",
         ):
             with self.subTest(host=host):
-                self.assertEqual(template_policy(host), "港区")
+                self.assertEqual(template_policy(host), "流媒体")
         for host in ("www.kktv.com.tw", "www.litv.tv"):
             with self.subTest(host=host):
                 self.assertEqual(template_policy(host), "台区")

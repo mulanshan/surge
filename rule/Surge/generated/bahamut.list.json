@@ -2,8 +2,8 @@
   "id": "bahamut",
   "name": "Bahamut",
   "output": "rule/Surge/generated/bahamut.list",
-  "description": "Bahamut (巴哈姆特动画疯) HK/Macau-compatible anime streaming routed to 港区 alongside TVB/ViuTV to save Taiwan GCP quota, including legacy HiNet media hosts and excluding unrelated upstream CA / Google / ISP domains.",
-  "suggested_policy": "港区",
+  "description": "Bahamut (巴哈姆特动画疯) routed to 流媒体 (defaults to 港区 HK/Macau edition to save Taiwan GCP quota, one-tap switchable to 台区 for Taiwan-only titles), including legacy HiNet media hosts and excluding unrelated upstream CA / Google / ISP domains.",
+  "suggested_policy": "流媒体",
   "suggested_options": [
     "extended-matching"
   ],

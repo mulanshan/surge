@@ -43,7 +43,7 @@ scripts/generate-managed-surge-rules.py --refresh-sources --only microsoft --sou
 | telegram | `telegram.list` | - | `Proxy` | 28 |
 | apple-tv | `apple-tv.list` | - | `流媒体` | 10 |
 | netflix | `netflix.list` | `netflix.domainset` (32) + `netflix.non-domain.list` (1125) | `Netflix` | 1157 |
-| bahamut | `bahamut.list` | - | `港区` | 7 |
+| bahamut | `bahamut.list` | - | `流媒体` | 7 |
 | disney | `disney.list` | `disney.domainset` (172) + `disney.non-domain.list` (1) | `流媒体` | 173 |
 | hbo-usa | `hbo-usa.list` | - | `流媒体` | 24 |
 | prime-video | `prime-video.list` | - | `流媒体` | 18 |

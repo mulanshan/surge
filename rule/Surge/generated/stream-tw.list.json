@@ -2,7 +2,7 @@
   "id": "stream-tw",
   "name": "Streaming Taiwan",
   "output": "rule/Surge/generated/stream-tw.list",
-  "description": "Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood); Bahamut (routed via bahamut.list to 港区), HBO/Max, and shared Brightcove hosts are excluded.",
+  "description": "Taiwan region-locked streaming (KKTV, LiTV, 4gtv, LINE TV, friDay, Hami Video, TaiwanGood); Bahamut (routed via bahamut.list to 流媒体), HBO/Max, and shared Brightcove hosts are excluded.",
   "suggested_policy": "台区",
   "suggested_options": [
     "extended-matching"
