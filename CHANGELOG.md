@@ -5,6 +5,12 @@ Release and rollout records for this repository. Runtime audit documents under
 
 ## 2026-12-29
 
+Bahamut Anime Crazy (`bahamut.list`) moved to Hong Kong exit (`港区`: `Video → HK`) alongside TVB / ViuTV to save Taiwan GCP quota:
+
+- `rule/Surge/sources/managed-rules.yaml` & `generated/bahamut.list`: switched `suggested_policy` to `港区` and included legacy HiNet media CDN hosts (`gamer-cds.cdn.hinet.net`, `gamer2-cds.cdn.hinet.net`) so no Bahamut traffic leaks back to `台区`.
+- `generated/stream-tw.list`: excluded the 7 Bahamut entries (`ani.gamer.com.tw`, `api.gamer.com.tw`, `bahamut.com.tw`, `viblast.com`, `gamer-cds.cdn.hinet.net`, `gamer2-cds.cdn.hinet.net`, `USER-AGENT,Anime*`) so `stream-tw.list` stays strictly Taiwan-only.
+- `generated/rule-section-managed.conf`, `scripts/test_ai_routing.py`, and `scripts/test_rule_hardening.py`: aligned template routing and regression tests.
+
 Crawler egress isolation from `DMIT-HK` / `DMIT-US` onto Taiwan exit (`台区`: `HiNet家宽 → 台北`):
 
 - `rule/Surge/tw-sites.list`: added leaked scraper/metadata/news hosts (`re0.me`, `hdhive.online`, `hdhive.com`, `mvdc.top`, `zaobao.com`, `zaobao.com.sg`, `mktnews.net`) and relocated the 11 Western scraper sources (`theporndb.net`, `r18.dev`, `metadataapi.net`, `1pondo.tv`, `10musume.com`, `caribbeancom.com`, `caribbeancompr.com`, `heydouga.com`, `heyzo.com`, `pacopacomama.com`, `tokyo-hot.com`) here from `us-priority.list`.
