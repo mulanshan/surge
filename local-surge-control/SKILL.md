@@ -1,6 +1,6 @@
 ---
 name: local-surge-control
-description: Control and troubleshoot the user's local macOS Surge and remote iPhone/Apple TV Surge instances from the Mac. Use when Codex needs to inspect Mac Surge status, connect to an explicitly identified iOS or tvOS Surge instance over LAN, verify HTTPS HTTP API port 1132, collect redacted runtime evidence, reload profiles, update DMIT.conf controller/API settings, or explain permission and security boundaries for Surge remote control.
+description: Control and troubleshoot the user's local macOS Surge and remote iPhone/Apple TV Surge instances from the Mac. Use when the AI agent (Antigravity, Gemini, or Codex) needs to inspect Mac Surge status, connect to an explicitly identified iOS or tvOS Surge instance over LAN, verify HTTPS HTTP API port 1132, collect redacted runtime evidence, reload profiles, update DMIT.conf controller/API settings, or explain permission and security boundaries for Surge remote control.
 ---
 
 # Local Surge Control
