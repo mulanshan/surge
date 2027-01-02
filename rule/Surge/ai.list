@@ -72,6 +72,7 @@ DOMAIN,geller-pa.googleapis.com
 DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,aisandbox-pa.googleapis.com
 DOMAIN,aicode.googleapis.com
+DOMAIN,businessaicode.googleapis.com
 DOMAIN,aida.googleapis.com
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
@@ -93,6 +94,7 @@ DOMAIN-SUFFIX,flow-content.google
 DOMAIN-SUFFIX,opal.google
 DOMAIN-SUFFIX,opal.google.com
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,turns.goog
