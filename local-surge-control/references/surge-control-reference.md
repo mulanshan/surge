@@ -410,8 +410,11 @@ tvOS `27.3.1`):
   speed scoring, steadier stickiness, unified Google/YouTube & ASN grouping),
   `client-fingerprint`, `ech-config`, and the Core `6013000` DoH3 hang fix are
   available across Mac, iOS, and tvOS. Platform-specific keys — loopback-only
-  `http-api-mcp = true` and optional `vif-lockdown` (Enhanced Mode crash/restart
+  `http-api-mcp = true` and `vif-lockdown = true` (Enhanced Mode crash/restart
   egress lockdown, requires Surge Helper) — remain isolated to `DMIT-Mac.conf`.
+  Shared `encrypted-dns-server` uses multi-vendor concurrent DoQ + DoH
+  (`quic://223.5.5.5, https://223.6.6.6/dns-query, https://1.12.12.12/dns-query`)
+  without single-server `[Host]` `server:` pins.
 - **Per-device `diagnostic-setting` across all three devices**: Deprecated
   `loglevel` and `log-file-size-limit` keys have been removed from `DMIT-Mac.conf`,
   `DMIT.conf`, and `DMIT-ATV.conf`. `surge-cli diagnostic-setting list` now

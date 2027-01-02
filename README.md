@@ -116,12 +116,12 @@ AI 规则按三层保存：
 文件：[rule/Surge/social.list](rule/Surge/social.list)、[rule/Surge/tiktok.list](rule/Surge/tiktok.list)
 
 ```ini
-# TikTok 香港不可用且为大流量视频，单独走 us（主配置为 视频 组）
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tiktok.list,us,extended-matching,no-resolve
-RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/social.list,HK,extended-matching,no-resolve
+# TikTok 香港不可用且为大流量视频，单独走 自动（US → 洛杉矶 → HK）
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/tiktok.list,自动,extended-matching
+RULE-SET,https://raw.githubusercontent.com/mulanshan/surge/main/rule/Surge/social.list,社交,extended-matching
 ```
 
-`social.list` 覆盖 Meta 家族（`meta.com`（含 `auth.meta.com` / `accountscenter.meta.com`）、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus、Muse / Meta AI）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（不含 `DOMAIN-KEYWORD` 子串扫描）。自 2026-12-10 起主配置 `社交` 组默认走 `HK`（中转链路延迟约 44 ms，对比 `us` 约 168 ms）。全屋终端与 mulanshan 服务器容器（统一接入 ATV Surge `192.168.50.107:6152`）共用同一 `社交` 出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致；同一 Meta 账号的社交、Meta AI 与账号中心也因此始终共用一个出口。Grok / xAI 在香港受限，继续留在 `ai.list`。
+`social.list` 覆盖 Meta 家族（`meta.com`（含 `auth.meta.com` / `accountscenter.meta.com`）、Facebook、Instagram 及短链 `ig.me`、Threads、WhatsApp、Oculus、Muse / Meta AI）、X / Twitter、Reddit 与 Discord 的精确官方域名后缀（不含 `DOMAIN-KEYWORD` 子串扫描）。主配置 `社交` 组采用 `洛杉矶 → US → 新加坡 → HK` 多级 `fallback`（默认走经 `链式入口` 同城 `<1 ms` 落地的 GCP 洛杉矶静态 IP 纯净美西节点 `洛杉矶`，规避主力机房 IP 在 Meta / Instagram 的地区偏移并零消耗计量的中转流量）。全屋终端与服务器容器（经 ATV Surge 统一网关）共用同一 `社交` 出口，保证浏览器经 CookieCloud 同步到服务器的登录态 IP 一致；同一 Meta 账号的社交、Meta AI 与账号中心也因此始终共用一个出口。Grok / xAI 在香港受限，继续留在 `ai.list`。
 
 ### 大流量下载、元数据与镜像拉取
 

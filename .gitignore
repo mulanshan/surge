@@ -4,6 +4,8 @@ reports/
 rule/Surge/reports/
 DMIT*.conf
 DMIT*.dconf
+*HomeSnellIPSync*
+*sync-home-snell-ip*
 .env
 .env.*
 !.env.example

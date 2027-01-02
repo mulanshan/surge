@@ -23,16 +23,9 @@ WORKFLOW_CONTRACT_CHECKER = ROOT / "scripts/check_workflow_contracts.rb"
 ACTION_USE_RE = re.compile(r"^\s*uses:\s*([^\s#]+)")
 FULL_COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 
-# These frozen files intentionally preserve old public URLs while YouTube rules
-# are merged into rule/Surge/generated/google.{list,domainset,non-domain.list}
-# and un-redeployed devices may still fetch youtube.*. They are not generator
-# inputs.
-GENERATED_COMPATIBILITY_ARTIFACTS = {
-    "youtube.list",
-    "youtube.list.json",
-    "youtube.domainset",
-    "youtube.non-domain.list",
-}
+# Frozen compatibility exemptions (empty: youtube.* is actively generated and
+# verified against rule/Surge/sources/managed-rules.yaml).
+GENERATED_COMPATIBILITY_ARTIFACTS: set[str] = set()
 
 
 def fail(message: str) -> None:
@@ -70,6 +63,19 @@ def check_no_public_modules() -> None:
     )
     if stray_scripts:
         fail("public rules repository must not host Surge response scripts: " + ", ".join(stray_scripts))
+
+    private_sync_helpers = sorted(
+        str(path.relative_to(ROOT))
+        for path in ROOT.rglob("*")
+        if ".git" not in path.parts
+        and path.is_file()
+        and any(tok in path.name for tok in ("HomeSnellIPSync", "sync-home-snell-ip"))
+    )
+    if private_sync_helpers:
+        fail(
+            "public rules repository must not host private home-IP sync scripts: "
+            + ", ".join(private_sync_helpers)
+        )
 
 
 def check_supply_chain_files() -> None:
